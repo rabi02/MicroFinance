@@ -1,0 +1,55 @@
+{% extends 'base.html' %} {% block pageContent %}
+
+<form action="" method="POST" enctype="multipart/form-data">
+  {% csrf_token %}
+  <head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <div class="col-sm-12 col-md-12 col-sm-12 ">
+      <div class="row">
+          <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+            <label class="form-label" for="mail_type">Mail Type:</label>
+                  <select name="mail_type" class="form-control" id="mail_type">
+                    <option value="Select Mail type" selected>Select Mail type</option>
+                      <option value="Welcome kit">Welcome kit</option>
+                      <option value="Loan Processed">Loan processed</option>
+                      <option value="Loan approved">Loan approved</option>
+                      <option value="Loan declined">Loan declined</option>
+                  </select>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                  <label class="form-label" for="trigger_point">Trigger point:</label>
+                  <select name="trigger_point" class="form-control" id="trigger_point">
+                    <option value="Select Trigger point" selected>Select Trigger point</option>
+                      <option value="Registration">Registration</option>
+                      <option value="Processing">Processing</option>
+                      <option value="Approved">Approved</option>
+                      <option value="Declined">Declined</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <br>
+              <div id="notes" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <p>Email Template</p>
+                  <p><textarea id="email_template" class="form-control" name = "email_template" rows="100" cols="50" style="width: 500px; height: 500px; border: 1px solid silver; padding: 5px;"></textarea></p>
+              </div>
+          <div class="col-sm-12 col-md-12 col-sm-12 ">
+            <div class="text-center">
+              <button type="submit" class="submit-button" value="Submit"><b>Submit</b></button><br>
+          </div>
+          
+          <style>
+              .submit-button {
+                  margin-top: 20px;
+                  padding: 10px 20px;
+                  background-color: green;
+                  color: white;
+                  border: none;
+                  border-radius: 5px;
+                  cursor: pointer;
+                }
+          </style>
+      </div>
+      </form>
+{% endblock pageContent %}

@@ -1,0 +1,87 @@
+{% extends 'base.html' %} {% block pageContent %}
+<style>
+  .newpage-header{
+		padding:5px;
+		font-weight:800;
+	}
+</style>
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12" style="margin: 0; padding: 0;">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;">Document template manager</h4>
+    </div>
+  </div>
+</div>
+      <div class="upload-container">
+        <div class="upload-box">
+          <img src="/media/Capture.jpg" alt="NOC logo">
+          <label for="noc-cert" class="attachment">&#x1F4CE;</label>
+          <input type="file" id="noc-cert" name="noc-cert" accept=".pdf,.doc,.docx">
+          <button style="font-size:20px; border:none;" class="fa fa-edit" onclick="editNocCert()"></button>
+          <div class="image-name">NOC Certificate</div>
+          </div>
+        <div class="upload-box" style="margin-left: -50;margin-left: -200;margin-left: -150;margin-left: -100;margin-left: -100;margin-left: -120;margin-right: 600px;">
+          <img src="/media/termandcondition.jpg" alt="NOC logo">
+          <label for="terms-and-conditions" class="attachment">&#x1F4CE;</label>
+          <input type="file" id="terms-and-conditions" name="terms-and-conditions" accept=".pdf,.doc,.docx">
+          <button style="font-size:20px; border:none;" class="fa fa-edit" onclick="editTermsAndConditions()"></button>
+          <div class="image-name">Terms and Conditions</div>
+          </div>
+      </div>
+      
+    </div>
+    <style>
+      .upload-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        grid-gap: 1px; /* optional: create space between the two boxes */
+      }
+      .upload-box:nth-child(1) {
+        grid-column: 1;
+      }
+      .upload-box:nth-child(2) {
+        grid-column: 2;
+      }
+    </style>
+      <script>
+        function editNocCert() {
+          document.getElementById("noc-cert").value = "";
+        }
+      
+        function editTermsAndConditions() {
+          document.getElementById("terms-and-conditions").value = "";
+        }
+      </script>
+      <style>
+        .upload-box {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+          width: 200px;
+          height: 200px;
+          background-color: #fff;
+          border: 2px solid #ccc;
+          border-radius: 10px;
+          padding: 10px;
+        }
+      
+        .upload-box img {
+          width: 80px;
+          height: 80px;
+          margin-bottom: 10px;
+        }
+      
+        .upload-box input[type="file"] {
+          display: none;
+        }
+      
+        .upload-box label.attachment {
+          font-size: 30px;
+          color: #333;
+          cursor: pointer;
+          margin-top: 10px;
+        }
+      </style>
+
+      {% endblock pageContent %} 

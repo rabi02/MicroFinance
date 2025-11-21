@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block pageContent %}
+
+<style>
+  .newpage-header{
+		padding:5px;
+		font-weight:800;
+	}
+</style>
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12" style="margin: 0; padding: 0;">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;">EMI payment status</h4>
+    </div>
+  </div>
+</div>  
+    <br>
+    <br>
+  <div>
+  <table id="mytable" class="table table-striped table-hover table-bordered">
+    <thead class="table-dark">
+      <tr>
+          <th>Installment Date</th>
+          <th>Date of receipt</th>
+          <th>Amount</th>
+          <th>Status</th>
+          <th>Mode</th>
+      </tr>
+  </thead>
+  <tbody>
+    {% for approval in approval1 %}
+        <tr>
+          <td>{{ approval.emi_due_date }}</td>
+          <td>{{ approval.date_of_receipt }}</td>
+          <td>{{ approval.monthly_emi }}</td>
+          <td>{{ approval.status }}</td>
+          <td>{{ approval.mode }}</td>
+      </tr>
+      {% endfor %}
+  </tbody>
+</table>
+</div>
+
+
+{% endblock pageContent %}
+

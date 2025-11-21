@@ -1,0 +1,76 @@
+
+{% extends 'base.html' %} {% block pageContent %}
+
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card card-default rounded-0 shadow ">
+            <div class="card-header">
+                <div class="d-flex w-100 align-items-center justify-content-between">
+                    <h4 class="card-title">eligibility</h4>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label class="form-label" for="customer_name">Minimum earning for eligibility (Business):</label>
+                        <input class="form-control" type="text" id="business-earning" />
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label class="form-label" for="customer_name">Minimum earning for eligibility (Salaried): Rs</label>
+                        <input class="form-control" type="text" id="salaried-earning" />
+                    </div>
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label class="form-label" for="customer_name">Minimum age for eligibility:</label>
+                        <select id="min-age" class="form-control">
+                        <option value="21">21</option>
+                        <option value="22">22</option>
+                        <option value="23">23</option>
+                        <option value="24">24</option>
+                        </select>
+                    </div>
+                     <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label class="form-label" for="customer_name">Minimum Cibil Eligibility code:</label>
+                        <input class="form-control" type="text" id="cibil-code" />
+                    </div> 
+                    <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                        <label class="form-label" for="customer_name">Select financial Year:</label>
+                        <select id="financial-year" class="form-control">
+                        <option value="Jan-2021">Jan-2021</option>
+                        <option value="Feb-2021">Feb-2021</option>
+                        <option value="Mar-2021">Mar-2021</option>
+                        <option value="Apr-2021">Apr-2021</option>
+                        <option value="Jan-2022">Jan-2022</option>
+                        <option value="Feb-2022">Feb-2022</option>
+                        <option value="Mar-2022">Mar-2022</option>
+                        <option value="Apr-2022">Apr-2022</option>
+                        <option value="Jan-2023">Jan-2023</option>
+                        <option value="Feb-2023">Feb-2023</option>
+                        <option value="Mar-2023">Mar-2023</option>
+                        <option value="Apr-2023">Apr-2023</option>
+                      </select>
+                    </div>  
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+  <!-- <script>
+    
+    const eligibilityBtn = document.getElementById("eligibility-btn");
+    const eligibilityResults = document.getElementById("eligibility-results");
+  
+    eligibilityBtn.addEventListener("click", function() {
+      // Hide tax-fee results
+     
+
+  
+      if (eligibilityResults.style.display === "none") {
+        eligibilityResults.style.display = "block";
+      } else {
+        eligibilityResults.style.display = "none";
+      }
+    });
+  
+
+</script> -->
+{% endblock pageContent %} 

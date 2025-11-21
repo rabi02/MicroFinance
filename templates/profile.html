@@ -1,0 +1,87 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-lg-11 col-md-11 col-sm-12 col-xs-12">
+            <div class="card shadow rounded-0">
+                <div class="card-header">
+                    <div class="h5 card-title fw-bold">Profile Details</div>
+                </div>
+                <div class="card-body">
+                    <div class="container-fluid">
+                        <div class="row">
+                            <div class="col-md-8">
+                                <dl class="row">
+                                    <dt class="col-sm-4 text-muted">Employee ID:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" value="{{ user.employee_id }}" readonly>
+                                    </dd>
+                                    <dt class="col-sm-4 text-muted">Full Name:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" value="{{ user.first_name }} {{ user.last_name }}" readonly>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4 text-muted">Department:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" value="{{ user.Department }}" readonly>
+                                    </dd>
+                                    
+                                    
+                                    <dt class="col-sm-4 text-muted">Designation:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" value="{{ user.Designation }}" readonly>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4 text-muted">Email:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="email" class="form-control" value="{{ user.email }}" readonly>
+                                    </dd>
+                                    <dt class="col-sm-4 text-muted">Username:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="text" class="form-control" value="{{ user.username }}" readonly>
+                                    </dd>
+                                    
+                                    <dt class="col-sm-4 text-muted">Phone Number:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="tel" class="form-control" value="{{ user.Phone_number }}" readonly>
+                                    </dd>
+                                    
+                                    
+                                    <dt class="col-sm-4 text-muted">Emergency Contact:</dt>
+                                    <dd class="col-sm-8">
+                                        <input type="tel" class="form-control" value="{{ user.Emergency_contact }}" readonly>
+                                    </dd>
+                                    
+                                </dl>
+                            </div>
+                            <div class="col-md-4">
+                                <div class="text-center">
+                                    <dl>
+                                        <dt class="text-muted">Profile Image:</dt>
+                                        <dd>
+                                            {% if user.profile_picture %}
+                                                <img src="{{ user.profile_picture.url }}" alt="Profile Photo" style="width: 170px; height: 200px;">
+                                            {% else %}
+                                            <img src="{% static 'images/users/avatar-1.jpg' %}" style="width: 170px; height: 200px;" alt="Header Avatar">
+                                            {% endif %}
+                                        </dd>
+                                    </dl>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>                                          
+                <div class="card-footer">
+                    <div class="d-flex w-100 justify-content-center">
+                        <a href="{% url 'update-password' %}" class="btn btn-sm btn-primary mr-2">Update Password</a>
+                        <span style="width: 10px;"></span>
+                        <a href="{% url 'update-profile' %}" class="btn btn-sm btn-primary">Update Profile</a>
+                    </div>
+                </div>                                              
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

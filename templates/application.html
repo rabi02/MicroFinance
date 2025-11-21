@@ -1,0 +1,912 @@
+
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<div class="d-flex flex-column w-100 justify-content-center align-items-center">
+  <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="card card-default rounded-0 shadow ">
+          <div class="card-header">
+              <div class="d-flex w-100 align-items-center justify-content-between">
+                  <h4 class="card-title fw-bold">Applicant's details</h4>
+              </div>
+          </div>
+          <div class="card-body">
+            <div class="container-fluid">
+                <form action="" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}   
+                    <div class="col-sm-12 col-md-12 col-sm-12 ">
+                      <h5 class="text-success">Personal Detail</h5>
+                      <hr style="border-top: thick double #32a1ce;">
+                  </div>
+                  <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_name">Name as per PAN</label>
+                          <input type="text" class="form-control" name="customer_name" required>
+                        </div> 
+                        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_gender">Gender</label>
+                          <select type="text" class="form-control" id="customer_gender" name="customer_gender" required>
+                            <option value="" disabled selected>Select Gender</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="he/she">He/She</option>
+                          </select>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <label class="form-label" for="customer_maritalstatus">Marital Status</label>
+                        <select type="text" class="form-control" id="customer_maritalstatus" name="customer_maritalstatus" required>
+                          <option value="" disabled selected>Select Marital Status</option>
+                          <option value="unmarried">Unmarried</option>
+                          <option value="maried">Married</option>
+                        </select>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <label class="form-label" for="customer_education">Education</label>
+                        <select type="text" class="form-control" id="customer_education" name="customer_education" required>
+                          <option value="" disabled selected>Select Education</option>
+                          <option value="graduate">Graduate</option>
+                          <option value="non-Graduate">Non-Graduate</option>
+                        </select>
+                       </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_panno">PAN No:</label>
+                           <input type="text" class="form-control" id="customer_panno" name="customer_panno" required>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_city">City:</label>
+                           <select type="text" class="form-control" id="customer_city" name="customer_city" placeholder="Select city name"required>
+                            <option value="" disabled selected>Select city</option>
+                            <option value="Agartala">Agartala</option>
+                            <option value="Aizawl">Aizawl</option>
+                            <option value="Amaravati">Amaravati</option>
+                            <option value="Bengaluru">Bengaluru</option>
+                            <option value="Bhopal">Bhopal</option>
+                            <option value="Bhubaneswar">Bhubaneswar</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                            <option value="Chennai">Chennai</option>
+                            <option value="Daman">Daman</option>
+                            <option value="Dehradun">Dehradun</option>
+                            <option value="Dispur">Dispur</option>
+                            <option value="Gandhinagar">Gandhinagar</option>
+                            <option value="Gangtok">Gangtok</option>
+                            <option value="Hyderabad">Hyderabad</option>
+                            <option value="Imphal">Imphal</option>
+                            <option value="Itanagar">Itanagar</option>
+                            <option value="Jaipur">Jaipur</option>
+                            <option value="Kavaratti">Kavaratti</option>
+                            <option value="Kohima">Kohima</option>
+                            <option value="Kolkata">Kolkata</option>
+                            <option value="Leh">Leh</option>
+                            <option value="Lucknow">Lucknow</option>
+                            <option value="Mumbai">Mumbai</option>
+                            <option value="New Delhi">New Delhi</option>
+                            <option value="Panaji">Panaji</option>
+                            <option value="Patna">Patna</option>
+                            <option value="Pondicherry">Pondicherry</option>
+                            <option value="Port Blair">Port Blair</option>
+                            <option value="Raipur">Raipur</option>
+                            <option value="Ranchi">Ranchi</option>
+                            <option value="Shillong">Shillong</option>
+                            <option value="Shimla">Shimla</option>
+                            <option value="Srinagar">Srinagar</option>
+                            <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                            <!-- Add other cities in India as options -->
+                            <option value="other">Other</option>
+                          </select>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_state">State:</label>
+                          <select type="text" class="form-control" id="customer_state" name="customer_state" placeholder="Select state name" required>
+                            <option value="" disabled selected>Select state</option>
+                            <option value="Assam">Assam</option>
+                            <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                            <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                            <option value="Andhra Pradesh">Andhra Pradesh</option>
+                            <option value="Bihar">Bihar</option>
+                            <option value="Chandigarh">Chandigarh</option>
+                            <option value="Chhattisgarh">Chhattisgarh</option>
+                            <option value="Dadra & Nagar Haveli and Daman & Diu">Dadra & Nagar Haveli and Daman & Diu</option>
+                            <option value="Delhi">Delhi</option>
+                            <option value="Goa">Goa</option>
+                            <option value="Gujarat">Gujarat</option>
+                            <option value="Haryana">Haryana</option>
+                            <option value="Himachal Pradesh">Himachal Pradesh</option>
+                            <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                            <option value="Jharkhand">Jharkhand</option>
+                            <option value="Karnataka">Karnataka</option>
+                            <option value="Kerala">Kerala</option>
+                            <option value="Ladakh">Ladakh</option>
+                            <option value="Lakshadweep">Lakshadweep</option>
+                            <option value="Madhya Pradesh">Madhya Pradesh</option>
+                            <option value="Maharashtra">Maharashtra</option>
+                            <option value="Manipur">Manipur</option>
+                            <option value="Meghalaya">Meghalaya</option>
+                            <option value="Mizoram">Mizoram</option>
+                            <option value="Nagaland">Nagaland</option>
+                            <option value="Odisha">Odisha</option>
+                            <option value="Puducherry">Puducherry</option>
+                            <option value="Punjab">Punjab</option>
+                            <option value="Rajasthan">Rajasthan</option>
+                            <option value="Sikkim">Sikkim</option>
+                            <option value="Tamil Nadu">Tamil Nadu</option>
+                            <option value="Telangana">Telangana</option>
+                            <option value="Tripura">Tripura</option>
+                            <option value="Uttar Pradesh">Uttar Pradesh</option>
+                            <option value="Uttarakhand">Uttarakhand</option>
+                            <option value="West Bengal">West Bengal</option>
+                            <!-- Add other cities in India as options -->
+                            <option value="other">Other</option>
+                          </select>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_dob">Date of Birth</label>
+                          <input class="form-control" type="date" id="customer_dob" name="customer_dob" placeholder="DD-MM-YYYY" class="editable" required>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_address">Residence address</label>
+                          <input class="form-control" type="text" id="customer_address" name="customer_address" placeholder="Address" required>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_residentialtype">Residence Type</label>
+                          <select class="form-control" type="text" id="customer_residentialtype" name="customer_residentialtype" required>
+                            <option value="" disabled selected>Select Residential Type</option>
+                            <option value="urban">Urban</option>
+                            <option value="sub-urban">Sub-urban</option>
+                            <option value="rural">Rural</option>
+                          </select>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_phno">Phone number</label>
+                          <input class="form-control" type="text" id="customer_phno" name="customer_phno" placeholder="Phone number" required value="+91 ">
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                          <label class="form-label" for="customer_email">Email address</label>
+                          <input class="form-control" type="text" id="customer_email" name="customer_email" placeholder="Email address" required>
+                      </div>
+                      <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4" style="padding-bottom: 10px; top: 60px; right:-620px;">
+                        <label for="customer_image" class="form-label">Upload Image</label>
+                        <input type="file" id="customer_image" Required name="customer_image" class="form-control">
+                        <img id="preview_image" src="#" alt="Preview Image" style="display: none; " width="150" height="200">
+                      </div>
+                  </div>
+              </div>
+              <br>
+              <br>
+              <div class="col-sm-12 col-md-12 col-sm-12 ">
+                <br/>
+                <h5 class="text-success">Employment type and detail</h5>
+                <hr style="border-top: thick double #32a1ce;">
+            </div>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                <div class="row">
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                        <label class="form-label" for="employment_type">Employment type:</label>
+                          <!-- <select type="text" class="form-control" id="employment_type" name="employment_type" required>
+                            <option value="" disabled selected>Type of Employment</option>
+                            <option value="salaried">Salaried</option>
+                            <option value="business">Business</option>
+                        </select> -->
+                      <!-- Add an "onchange" attribute to the select element -->
+                      <select type="text" class="form-control" id="employment_type" name="employment_type" onchange="handleEmploymentTypeChange()" required>
+                        <option value="" disabled selected>Type of Employment</option>
+                        <option value="salaried">Salaried</option>
+                        <option value="business">Business</option>
+                      </select>
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="monthly_salary">Monthly take home salary:</label>
+                      <input type="text" class="form-control" id="monthly_salary" name="monthly_salary" placeholder="Amount" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_type">Company type:</label>
+                       <input type="text" class="form-control" id="company_type" name="company_type" placeholder="Ex: Private Limited" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="industry">Industry:</label>
+                       <input type="text" class="form-control" id="industry" name="industry" placeholder="Industry type" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="desigination">Designation:</label>
+                       <input type="text" class="form-control" id="desigination" name="desigination" placeholder="desigination" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="customer_name">Company/Employers name:</label>
+                       <input type="text" class="form-control" id="company_name" name="company_name" placeholder="Company/Employers name" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_address">Company / Employers address:</label>
+                       <input type="text" class="form-control" id="company_address" name="company_address" placeholder="Address" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_landmark">Landmark:</label>
+                       <input type="text" class="form-control" id="company_landmark" name="company_landmark" placeholder="landmark" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_city">City:</label>
+                       <select type="text" class="form-control" id="company_city" name="company_city" placeholder="Select city name" required>
+                        <option value="" disabled selected>Select city</option>
+                        <option value="Agartala">Agartala</option>
+                        <option value="Aizawl">Aizawl</option>
+                        <option value="Amaravati">Amaravati</option>
+                        <option value="Bengaluru">Bengaluru</option>
+                        <option value="Bhopal">Bhopal</option>
+                        <option value="Bhubaneswar">Bhubaneswar</option>
+                        <option value="Chandigarh">Chandigarh</option>
+                        <option value="Chennai">Chennai</option>
+                        <option value="Daman">Daman</option>
+                        <option value="Dehradun">Dehradun</option>
+                        <option value="Dispur">Dispur</option>
+                        <option value="Gandhinagar">Gandhinagar</option>
+                        <option value="Gangtok">Gangtok</option>
+                        <option value="Hyderabad">Hyderabad</option>
+                        <option value="Imphal">Imphal</option>
+                        <option value="Itanagar">Itanagar</option>
+                        <option value="Jaipur">Jaipur</option>
+                        <option value="Kavaratti">Kavaratti</option>
+                        <option value="Kohima">Kohima</option>
+                        <option value="Kolkata">Kolkata</option>
+                        <option value="Leh">Leh</option>
+                        <option value="Lucknow">Lucknow</option>
+                        <option value="Mumbai">Mumbai</option>
+                        <option value="New Delhi">New Delhi</option>
+                        <option value="Panaji">Panaji</option>
+                        <option value="Patna">Patna</option>
+                        <option value="Pondicherry">Pondicherry</option>
+                        <option value="Port Blair">Port Blair</option>
+                        <option value="Raipur">Raipur</option>
+                        <option value="Ranchi">Ranchi</option>
+                        <option value="Shillong">Shillong</option>
+                        <option value="Shimla">Shimla</option>
+                        <option value="Srinagar">Srinagar</option>
+                        <option value="Thiruvananthapuram">Thiruvananthapuram</option>
+                        <!-- Add other cities in India as options -->
+                        <option value="other">Other</option>
+                      </select>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_state">State:</label>
+                       <select type="text" class="form-control" id="company_state" name="company_state" placeholder="Select state name" required>
+                        <option value="" disabled selected>Select state</option>
+                        <option value="Assam">Assam</option>
+                        <option value="Arunachal Pradesh">Arunachal Pradesh</option>
+                        <option value="Andaman and Nicobar Islands">Andaman and Nicobar Islands</option>
+                        <option value="Andhra Pradesh">Andhra Pradesh</option>
+                        <option value="Bihar">Bihar</option>
+                        <option value="Chandigarh">Chandigarh</option>
+                        <option value="Chhattisgarh">Chhattisgarh</option>
+                        <option value="Dadra & Nagar Haveli and Daman & Diu">Dadra & Nagar Haveli and Daman & Diu</option>
+                        <option value="Delhi">Delhi</option>
+                        <option value="Goa">Goa</option>
+                        <option value="Gujarat">Gujarat</option>
+                        <option value="Haryana">Haryana</option>
+                        <option value="Himachal Pradesh">Himachal Pradesh</option>
+                        <option value="Jammu and Kashmir">Jammu and Kashmir</option>
+                        <option value="Jharkhand">Jharkhand</option>
+                        <option value="Karnataka">Karnataka</option>
+                        <option value="Kerala">Kerala</option>
+                        <option value="Ladakh">Ladakh</option>
+                        <option value="Lakshadweep">Lakshadweep</option>
+                        <option value="Madhya Pradesh">Madhya Pradesh</option>
+                        <option value="Maharashtra">Maharashtra</option>
+                        <option value="Manipur">Manipur</option>
+                        <option value="Meghalaya">Meghalaya</option>
+                        <option value="Mizoram">Mizoram</option>
+                        <option value="Nagaland">Nagaland</option>
+                        <option value="Odisha">Odisha</option>
+                        <option value="Puducherry">Puducherry</option>
+                        <option value="Punjab">Punjab</option>
+                        <option value="Rajasthan">Rajasthan</option>
+                        <option value="Sikkim">Sikkim</option>
+                        <option value="Tamil Nadu">Tamil Nadu</option>
+                        <option value="Telangana">Telangana</option>
+                        <option value="Tripura">Tripura</option>
+                        <option value="Uttar Pradesh">Uttar Pradesh</option>
+                        <option value="Uttarakhand">Uttarakhand</option>
+                        <option value="West Bengal">West Bengal</option>
+                        <!-- Add other cities in India as options -->
+                        <option value="other">Other</option>
+                      </select>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_pincode">Pin code:</label>
+                       <input type="text" class="form-control" id="company_pincode" name="company_pincode" placeholder="pin code" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_country">Country:</label>
+                       <select type="text" class="form-control" id="company_country" name="company_country" placeholder="country name" required>
+                        <option value="" disabled selected>Select country</option>
+                        <option value="United States">United States</option>
+                        <option value="China">China</option>
+                        <option value="Japan">Japan</option>
+                        <option value="Germany">Germany</option>
+                        <option value="United Kingdom">United Kingdom</option>
+                        <option value="India" selected>India</option>
+                        <option value="France">France</option>
+                        <option value="Italy">Italy</option>
+                        <option value="Brazil">Brazil</option>
+                        <option value="Canada">Canada</option>
+                        <option value="Russia">Russia</option>
+                        <option value="South Korea">South Korea</option>
+                        <option value="Australia">Australia</option>
+                        <option value="Spain">Spain</option>
+                        <option value="Mexico">Mexico</option>
+                        <option value="Indonesia">Indonesia</option>
+                        <option value="Turkey">Turkey</option>
+                        <option value="Netherlands">Netherlands</option>
+                        <option value="Switzerland">Switzerland</option>
+                        <option value="Saudi Arabia">Saudi Arabia</option>
+                        <option value="Sweden">Sweden</option>
+                        <option value="Norway">Norway</option>
+                        <option value="Poland">Poland</option>
+                        <option value="Belgium">Belgium</option>
+                        <option value="Argentina">Argentina</option>
+                        <option value="Iran">Iran</option>
+                        <option value="South Africa">South Africa</option>
+                        <option value="Thailand">Thailand</option>
+                        <option value="United Arab Emirates">United Arab Emirates</option>
+                        <!-- Add other Country as options -->
+                        <option value="other">Other</option>
+                      </select>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_tel">Tel(O):</label>
+                       <input type="text" class="form-control" id="company_tel" name="company_tel" placeholder="Telephone number" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="company_email">Email address:</label>
+                       <input type="text" class="form-control" id="company_email" name="company_email" placeholder="Email address" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="coapplicant_income">Co-Applicant Income:</label>
+                       <input type="text" class="form-control" id="coapplicant_income" name="coapplicant_income" placeholder="Amount">
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="cibil_score">Cibil Score:</label>
+                       <input type="text" class="form-control" id="cibil_score" name="cibil_score" placeholder="Cibil Score" required>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="preferred_email">Preferred mailing address:</label>
+                       <select type="text" class="form-control" id="preferred_email" name="preferred_email" required>
+                        <option value="" disabled selected>Preferred Mail</option>
+                        <option value="residence">Residence</option>
+                        <option value="office">Office</option>
+                      </select>
+                  </div>
+                    
+                    </div>
+                  </div>
+                  </div>
+                  </div>
+                  <div class="col-sm-12 col-md-12 col-sm-12 ">
+                    <h5 class="text-success">Document Upload</h5>
+                    <hr style="border-top: thick double #32a1ce;">
+                    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.1/jquery.min.js"></script>
+                    <table id="myTable" class="table table-striped table-bordered">
+                      <tr>
+                            <th>Document Name</th>
+                            <th>Upload File</th>
+                            <th>Action</th>
+                        </tr>
+                    
+                        <tr>
+                            <td>
+                                <input type="text" class="form-control" name="document_name[]" />
+                            </td>
+                            <td>
+                                <input type="file" class="form-control" name="Upload_file" multiple />
+                            </td>
+                            <td>
+                                <input class="btn btn-danger" type="button" value="Delete" />
+                            </td>
+                        </tr>
+                        </table>
+                    <p class="text-center">
+                        <input class="btn btn-success" type="button" value="Insert row">
+                    </p>
+                </div>
+                  <div class="col-sm-12 col-md-12 col-sm-12 ">
+                    <br/>
+                    <h5 class="text-success">Desired loan / Bank detail</h5>
+                    <hr style="border-top: thick double #32a1ce;">
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                    <div class="row">
+                        <div class="col-lg-10 col-md-10 col-sm-10 col-xs-10">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="loan_type">Purpose of loan:</label>
+                                    <input type="text" class="form-control" id="loan_type" name="loan_type" placeholder="Loan purpose" required>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="loan_amt">Loan amount:</label>
+                                    <input type="text" class="form-control" id="loan_amt" name="loan_amt" placeholder="Loan Amount" required>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="loan_tenure">Loan tenure:</label>
+                                    <select type="text" class="form-control" id="loan_tenure" name="loan_tenure" required>
+                                        <option value="" disabled selected>Months</option>
+                                        <option value="6">6</option>
+                                        <option value="8">8</option>
+                                        <option value="12">12</option>
+                                        <option value="18">18</option>
+                                    </select>
+                                </div>                                     
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="bank_name">Bank name:</label>
+                                    <input type="text" class="form-control" id="bank_name" name="bank_name" placeholder="Bank name" required>
+                                </div>
+                            </div>
+                      </div>
+                      <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                              <img src="https://png.pngtree.com/png-vector/20200224/ourlarge/pngtree-credit-score-meter-design-art-png-image_2152785.jpg">
+                        </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-12 col-md-12 col-sm-12 ">
+                    <br/>
+                    <h5 class="text-success">Existing loan details</h5>
+                    <hr style="border-top: thick double #32a1ce;">
+                </div>
+                <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row"> 
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_bankname">Bank / Co.Name:</label>
+                      <input type="text" class="form-control" id="existingloan_bankname" name="existingloan_bankname" placeholder="Bank/Co.Name">
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_type">Loan Type:</label>
+                      <input type="text" class="form-control" id="existingloan_type" name="existingloan_type" placeholder="Loan type">
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_amount">Amount:</label>
+                      <input type="hidden" name="existingloan_amount" value="0">
+                      <input type="text" class="form-control" id="existingloan_amount" name="existingloan_amount" placeholder="Loan Amount">
+                    </div>                        
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_emi">EMI:</label>
+                      <input type="text" class="form-control" id="existingloan_emi" name="existingloan_emi" placeholder="EMI Amount">
+                    </div>
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_startdate">Start date:</label>
+                      <input type="text" class="form-control" id="existingloan_startdate" name="existingloan_startdate" placeholder="0000-00-00" value="{{ context.existingloan.existingloan_startdate }}" required pattern="\d{4}-\d{2}-\d{2}" oninput="validateExistingloanstartdate()">
+                      <span id="existingloanstartdate-error"></span>
+                  </div>                                          
+                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                      <label class="form-label" for="existingloan_accountnumber">Loan account number:</label>
+                      <input type="text" class="form-control" id="existingloan_accountnumber" name="existingloan_accountnumber" placeholder="Account number">
+                    </div>                        
+                  </div>
+                </div>                
+                <br>
+                <br>
+                <br>
+                <div class="col-sm-12 col-md-12 col-sm-12 ">
+                    <div class="text-center">
+                      <button id="back-button" type="button" class="btn btn-warning" onclick="goBack()">Back</button>
+                      <button class="btn btn-success" onclick="validateAndSubmitForm()">Submit</button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+            </div>
+              </div>
+                </div>
+
+<script>
+    function handleEmploymentTypeChange() {
+        // Get the selected value from the dropdown
+        var employmentType = document.getElementById("employment_type").value;
+        // Get the elements to be modified
+        var monthlySalaryLabel = document.querySelector("label[for='monthly_salary']");
+        var monthlySalaryInput = document.getElementById("monthly_salary");
+        var companyTypeInput = document.getElementById("company_type");
+
+        if (employmentType === "business") {
+            // If "Business" is selected, update the parameters accordingly
+            monthlySalaryLabel.textContent = "Annual turnover:";
+            monthlySalaryInput.placeholder = "Annual turnover amount";
+            companyTypeInput.placeholder = "Ex: Proprietorship, Partnership";
+        } else {
+            // If "Salaried" or another option is selected, revert the parameters to their original values
+            monthlySalaryLabel.textContent = "Monthly take home salary:";
+            monthlySalaryInput.placeholder = "Amount";
+            companyTypeInput.placeholder = "Ex: Private Limited";
+        }
+    }
+</script>
+<script>
+  function goBack() {
+    window.location.href = "/new_applicant";
+  }
+  </script>
+
+<script>
+function validateAndSubmitForm() {
+  if (validateAge()) {
+    submitForm();
+  }
+}
+</script>
+<script>
+  function submitForm() {
+    const customerId = document.querySelector("#customer_id").value;
+    const customerName = document.querySelector("#customer_name").value;
+    const customerGender = document.querySelector("#customer_gender").value;
+    const customerMaritalStatus = document.querySelector("#customer_maritalstatus").value;
+    const customerEducation = document.querySelector("#customer_education").value;
+    const customerPan = document.querySelector("#customer_panno").value;
+    const customerCity = document.querySelector("#customer_city").value;
+    const customerState = document.querySelector("#customer_state").value;
+    const customerDOB = document.querySelector("#customer_dob").value;
+    const customerAddress = document.querySelector("#customer_address").value;
+    const customerResidentialType = document.querySelector("#customer_residentialtype").value;
+    const customerPhno = document.querySelector("#customer_phno").value;
+    const customerEmail = document.querySelector("#customer_email").value;
+    const employmentType = document.querySelector("#employment_type").value;
+    const monthlySalary = document.querySelector("#monthly_salary").value;
+    const companyType = document.querySelector("#company_type").value;
+    const industry = document.querySelector("#industry").value;
+    const desigination = document.querySelector("#desigination").value;
+    const companyName = document.querySelector("#company_name").value;
+    const companyAddress = document.querySelector("#company_address").value;
+    const companyLandmark = document.querySelector("#company_landmark").value;
+    const companyCity = document.querySelector("#company_city").value;
+    const companyState = document.querySelector("#company_state").value;
+    const companyPincode = document.querySelector("#company_pincode").value;
+    const companyCountry = document.querySelector("#company_country").value;
+    const companyTel = document.querySelector("#company_tel").value;
+    const companyEmail = document.querySelector("#company_email").value;
+    const coApplicantIncome = document.querySelector("#coapplicant_income").value;
+    const cibilScore = document.querySelector("#cibil_score").value;
+    const preferredEmail = document.querySelector("#preferred_email").value;
+
+    
+    // Check if any of the fields are empty
+    if (!customerId || !customerName || !customerGender || !customerMaritalStatus || !customerEducation || !customerPan || !customerCity || !customerState || !customerDOB || !customerAddress || !customerResidentialType || !customerPhno || !customerEmail || !employmentType || !monthlySalary || !companyType || !industry || !desigination || !companyName || !companyAddress || !companyLandmark || !companyCity || !companyState || !companyPincode || !companyCountry || !companyTel || !companyEmail || !cibilScore || !preferredEmail) {
+        alert("All fields are mandatory!");
+        return;
+    }
+
+    // Submit the form data
+    const formData = {
+        customerId,
+        customerName,
+        customerGender,
+        customerMaritalStatus,
+        customerEducation,
+        customerPan,
+        customerCity,
+        customerState,
+        customerDOB,
+        customerAddress,
+        customerResidentialType,
+        customerPhno,
+        customerEmail,
+        employmentType,
+        monthlySalary,
+        companyType,
+        industry,
+        desigination,
+        companyName,
+        companyAddress,
+        companyLandmark,
+        companyCity,
+        companyState,
+        companyPincode,
+        companyCountry,
+        companyTel,
+        companyEmail,
+        coApplicantIncome,
+        cibilScore,
+        preferredEmail
+    };
+
+    console.log("Form data:", formData);
+
+    // Check if customer name contains any special characters
+    if (/[^a-zA-Z0-9\s]/.test(customerName)) {
+      alert("Customer name should not contain special characters other than space.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9]/.test(customerId)) {
+      alert("Customer ID should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9]/.test(customerPan)) {
+      alert("Customer PAN should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(customerAddress)) {
+      alert("Customer Address should not contain special characters.");
+      return;
+    }
+
+    if (/^\d+$/.test(customerPhno)) {
+      } else {
+      alert("Phone number should contain only numeric values.");
+      return;
+    }
+
+    const pattern = /^[a-zA-Z0-9]+@[a-zA-Z0-9]+\.[a-zA-Z0-9]+$/;
+    if (!pattern.test(customerEmail)) {
+      alert("Email should be in the format: example@example.com");
+      return;
+    }
+
+    if (/^\d+$/.test(monthlySalary)) {
+      } else {
+      alert("Amount should contain only numeric values.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(companyType)) {
+      alert("Company type should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(industry)) {
+      alert("industry name should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(desigination)) {
+      alert("desigination should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(companyName)) {
+      alert("Company/Business name should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(companyAddress)) {
+      alert("Address should not contain special characters.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(companyLandmark)) {
+      alert("Landmark should not contain special characters.");
+      return;
+    }
+
+    if (/^\d+$/.test(companyPincode)) {
+      } else {
+      alert("Pin-code should contain only numeric values.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9]/.test(companyCountry)) {
+      alert("Country name should not contain special characters.");
+      return;
+    }
+
+    if (/^\d+$/.test(companyTel)) {
+      } else {
+      alert("Tel number should contain only numeric values.");
+      return;
+    }
+
+    if (!pattern.test(companyEmail)) {
+      alert("Email should be in the format: example@example.com");
+      return;
+    }
+
+    if (/^\d+$/.test(coApplicantIncome)) {
+      } else {
+      alert("Amount should contain only numeric values.");
+      return;
+    }
+
+    if (/^\d+$/.test(cibilScore)) {
+      } else {
+      alert("Score should contain only numeric values.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(loanType)) {
+      alert("Loan Type should not contain special characters.");
+      return;
+    }
+
+    if (/^\d+$/.test(loanAmt)) {
+      } else {
+      alert("Amount should contain only numeric values.");
+      return;
+    }
+
+    if (/[^a-zA-Z0-9\s]/.test(bankName)) {
+      alert("Bank Name should not contain special characters other than space.");
+      return;
+    }
+
+    // if (/[^a-zA-Z0-9]/.test(existingloan_bankname)) {
+    //   alert("Name should not contain special characters.");
+    //   return;
+    // }
+
+    // if (/[^a-zA-Z0-9]/.test(existingloan_type)) {
+    //   alert("loan_type should not contain special characters.");
+    //   return;
+    // }
+
+    // if (/^\d+$/.test(existingloan_amount)) {
+    //   } else {
+    //   alert("Amount should contain only numeric values.");
+    //   return;
+    // }
+
+    // if (/^\d+$/.test(existingloan_emi)) {
+    //   } else {
+    //   alert("Amount should contain only numeric values.");
+    //   return;
+    // }
+    
+    document.querySelector("form").submit();
+  }
+</script>
+
+<script>
+  function validateAge() {
+    var dob = new Date(document.getElementById("customer_dob").value);
+    var today = new Date();
+    var age = today.getFullYear() - dob.getFullYear();
+    var m = today.getMonth() - dob.getMonth();
+    if (m < 0 || (m === 0 && today.getDate() < dob.getDate())) {
+        age--;
+    }
+    if (age < 21) {
+        alert("Sorry, you must be at least 21 years old to submit the form.");
+        return false;
+    }
+    if (age > 67) {
+        alert("Sorry, you must be no more than 67 years old to submit the form.");
+        return false;
+    }
+    return true;
+  }
+</script>
+<script>
+    // Get the input element
+    const panInput = document.querySelector('input[name="customer_panno"]');
+
+    // Validation PAN number should have the format of five uppercase letters followed by four digits and then one uppercase letter
+    panInput.addEventListener('change', function() {
+        // Get the input value
+        const panValue = this.value.trim();
+
+        // Create a regular expression for PAN number format
+        const panFormat = /^([A-Z]){5}([0-9]){4}([A-Z]){1}$/;
+
+        // Check if the input matches the PAN number format
+        if (!panFormat.test(panValue)) {
+            // If the input is not valid, show an error message
+            alert('Please enter a valid PAN number.');
+            this.value = ''; // clear the input field
+            this.focus(); // set the focus back to the input field
+        }
+    });
+</script> 
+
+<script>
+    // Get the input element
+    const phnoInput = document.querySelector('input[name="customer_phno"]');
+
+    // Validation: Phone number should be "+91", an optional space, and 10 digits
+    phnoInput.addEventListener('change', function() {
+        // Get the input value
+        const phnoValue = this.value.trim();
+
+        // Create a regular expression for "+91", an optional space, and 10-digit phone number
+        const phnoFormat = /^\+91\s?\d{10}$/;
+
+        // Check if the input matches the "+91", an optional space, and 10-digit phone number format
+        if (!phnoFormat.test(phnoValue)) {
+            // If the input is not valid, show an error message
+            alert('Please enter a valid phone number with "+91", an optional space, and 10 digits.');
+            this.value = ''; // clear the input field
+            this.focus(); // set the focus back to the input field
+        }
+    });                           
+</script>
+
+<script>
+    // Get the input element
+    const emailInput = document.querySelector('input[name="customer_email"]');
+
+    // Validation email should have the format of username@domain.com
+    emailInput.addEventListener('change', function() {
+        // Get the input value
+        const emailValue = this.value.trim();
+
+        // Create a regular expression for email format
+        const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Check if the input matches the email format
+        if (!emailFormat.test(emailValue)) {
+            // If the input is not valid, show an error message
+            alert('Please enter a valid email address.');
+            this.value = ''; // clear the input field
+            this.focus(); // set the focus back to the input field
+        }
+    });
+</script>
+<script>
+    document.querySelector('#customer_image').addEventListener('change', function() {
+        let preview = document.querySelector('#preview_image');
+        let file = this.files[0];
+        let reader = new FileReader();
+
+        reader.addEventListener("load", function () {
+            preview.src = reader.result;
+            preview.style.display = 'block';
+        }, false);
+
+        if (file) {
+            reader.readAsDataURL(file);
+        }
+    });
+</script>
+<script>
+    // Get the input element
+    const emailInput = document.querySelector('input[name="company_email"]');
+
+    // Validation email should have the format of username@domain.com
+    emailInput.addEventListener('change', function() {
+        // Get the input value
+        const emailValue = this.value.trim();
+
+        // Create a regular expression for email format
+        const emailFormat = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+        // Check if the input matches the email format
+        if (!emailFormat.test(emailValue)) {
+            // If the input is not valid, show an error message
+            alert('Please enter a valid email address.');
+            this.value = ''; // clear the input field
+            this.focus(); // set the focus back to the input field
+        }
+    });
+</script>
+<script>
+    function validateExistingloanstartdate() {
+        var startdateInput = document.getElementById("existingloan_startdate");
+        var startdateError = document.getElementById("existingloanstartdate-error");
+        var startdateRegex = /^\d{4}-\d{2}-\d{2}$/;
+
+        if (!startdateRegex.test(startdateInput.value)) {
+            startdateError.innerHTML = "Please use valid date format 'YYYY-MM-DD'";
+            startdateInput.setCustomValidity("Invalid format");
+        } else {
+            startdateError.innerHTML = "";
+            startdateInput.setCustomValidity("");
+        }
+    } 
+</script>
+<script type="text/javascript">
+    $('#myTable').on('click', 'input[type="button"]', function () {
+        $(this).closest('tr').remove();
+    })
+    $('p input[type="button"]').click(function () {
+        $('#myTable').append('<tr><td><input type="text" class="form-control" name="document_name[]" /></td><td><input type="file" class="form-control" name="Upload_file" multiple /></td><td><input class="btn btn-danger" type="button" value="Delete" /></td></tr>')
+    });
+</script>
+<style>
+    #existingloanstartdate-error {
+        color: red;
+    }
+</style>
+
+
+{% endblock %}
+
+
+
+

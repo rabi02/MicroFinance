@@ -1,0 +1,235 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+<div class="row">
+    <div class="col-4">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0 font-size-18">Email to User:</h4>
+        </div>
+    </div>         
+</div>
+<div class="card">
+    <div class="card-body">
+        <div id="success-alert" class="alert alert-success" role="alert" style="display: none;">
+            Email has been sent.
+        </div>
+        <div id="error-alert" class="alert alert-danger" role="alert" style="display: none;">
+            Please select at least one checkbox.
+        </div>
+        <div class="table-responsive">
+            <form id="email-form" method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                <table class="table align-middle table-nowrap table-check" id="pageload">
+                    <thead class="table-light">
+                        <tr>
+                            <th class="align-middle">Select</th>
+                            <th class="align-middle">Name</th>
+                            <th class="align-middle">Email</th>
+                            <th class="align-middle">Department</th>
+                        </tr>
+                    </thead>
+                    <tbody id="mytable">
+                        {% for usermanager in UserMan_list %}
+                        <tr>
+                            <td><input type="checkbox" name="selected_users[]" value="{{ usermanager.Employee_name }}"></td>
+                            <td>{{ usermanager.Employee_name }}</td>
+                            <td>{{ usermanager.Email }}</td>
+                            <td>{{ usermanager.Department }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                <br>
+                <div class="col-sm-12 col-md-12 col-lg-12 d-flex justify-content-center">
+                    <button id="submit-button" class="btn btn-primary">Send</button>
+                </div>
+            </form>
+            <br>
+        </div>
+    </div>
+</div>
+
+<!-- Bootstrap Modal for Custom Message -->
+<div class="modal fade" id="custom-message-modal" tabindex="-1" role="dialog" aria-labelledby="custom-message-modal-label" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="custom-message-modal-label">Custom Message</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <textarea id="custom-message-textarea" class="form-control" rows="4"></textarea>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="custom-message-cancel">Cancel</button>
+                <button type="button" class="btn btn-primary" id="custom-message-save">Send</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Get the form and submit button elements
+    const form = document.getElementById('email-form');
+    const submitButton = document.getElementById('submit-button');
+
+    // Get the alert message elements
+    const successAlert = document.getElementById('success-alert');
+    const errorAlert = document.getElementById('error-alert');
+
+    // Get the custom message modal elements
+    const customMessageModal = new bootstrap.Modal(document.getElementById('custom-message-modal'));
+    const customMessageSaveButton = document.getElementById('custom-message-save');
+    const customMessageCancelButton = document.getElementById('custom-message-cancel');
+    const customMessageTextarea = document.getElementById('custom-message-textarea');
+
+    // Add event listener to form submission
+    form.addEventListener('submit', function(event) {
+        const checkboxes = document.querySelectorAll('input[name="selected_users[]"]:checked');
+        if (checkboxes.length === 0) {
+            event.preventDefault(); // Prevent form submission
+            errorAlert.style.display = 'block';
+            successAlert.style.display = 'none';
+        } else {
+            // Show the custom message modal
+            customMessageTextarea.value = ''; // Clear the textarea
+            customMessageModal.show();
+
+            // Save and send the custom message
+            customMessageSaveButton.addEventListener('click', function() {
+                customMessageModal.hide(); // Hide the modal
+
+                // Get the custom message from the textarea
+                const customMessage = customMessageTextarea.value.trim();
+
+                // Append custom message to the form data
+                const formData = new FormData(form);
+                formData.append('custom_message', customMessage);
+
+                // Submit the form with updated data
+                fetch(form.action, {
+                    method: form.method,
+                    body: formData
+                }).then(response => {
+                    if (response.ok) {
+                        successAlert.style.display = 'block';
+                        errorAlert.style.display = 'none';
+                    } else {
+                        successAlert.style.display = 'none';
+                        errorAlert.style.display = 'block';
+                    }
+                }).catch(error => {
+                    console.error('Error:', error);
+                    successAlert.style.display = 'none';
+                    errorAlert.style.display = 'block';
+                });
+            });
+
+            event.preventDefault(); // Prevent default form submission behavior
+        }
+    });
+
+    // Add event listener to cancel button in the modal
+    customMessageCancelButton.addEventListener('click', function() {
+        customMessageModal.hide(); // Hide the modal
+    });
+
+    // Add event listener to close button in the modal header
+    const customMessageModalCloseButton = document.querySelector('#custom-message-modal .modal-header .btn-close');
+    customMessageModalCloseButton.addEventListener('click', function() {
+        customMessageModal.hide(); // Hide the modal
+    });
+</script>
+
+
+<style>
+    input[type="file"] {
+        display: none;
+    }
+    
+    #file-label {
+        display: inline-block;
+        padding: 6px 4px;
+        font-size: 10px;
+        font-weight: bold;
+        color: #fff;
+        background-color: white;
+        border: 1px solid #2e6da4;
+        border-radius: 4px;
+        cursor: pointer;
+    }
+    
+    #file-label:hover {
+        background-color: #286090;
+        border-color: #204d74;
+    }
+    
+    #file-label img {
+        vertical-align: left;
+        margin-right: 4px;
+        
+    }
+    </style>
+<style>
+    .search-btn {
+      height: 29px;
+      width: 29px;
+      border-color:blue;
+      
+      }
+      
+      /* Darker background on mouse-over */
+      .btn:hover {
+        background-color: rgb(12, 66, 228);
+      }
+    .newpage-header{
+      padding:5px;
+      font-weight:800;
+    }
+    .table td, .table th {
+      font-size: 14px;
+      padding: 8px 10px;
+      line-height: 1;
+    }
+</style> 
+
+<style>
+    .play-pause-btn {
+    font-size: 15px;
+    color: #5ACCFF;
+    cursor: pointer;
+    }
+
+    .play-pause-btn:hover {
+    color: #5ACCFF;
+    }
+
+    .fa-play:before {
+    content: "\f04b"; /* Font Awesome icon for "play" */
+    }
+
+    .fa-pause:before {
+    content: "\f04c"; /* Font Awesome icon for "pause" */
+    }
+
+</style>
+<script>
+    $(document).ready(function () {
+      $('#pageload').DataTable({
+        "lengthMenu": [[15, 25, 50, -1], [15, 25, 50, "All"]],
+        "pageLength": 15
+      });
+    });
+  </script>
+  
+  <script src="{% static 'js/datatable/js/jquery.dataTables.min.js' %}"></script>
+  <script src="{% static 'js/datatable/js/dataTables.bootstrap5.js' %}"></script>
+  <script src="{% static 'js/datatable/js/dataTables.buttons.min.js' %}"></script>
+  <script src="{% static 'js/datatable/js/jszip.min.js' %}"></script>
+  <script src="{% static 'js/datatable/js/buttons.html5.min.js' %}"></script>
+  <script src="{% static 'js/datatable/js/buttons.colVis.min.js' %}"></script>
+  <script src="{% static 'js/datatable/dataTables.responsive.min.js' %}"></script>
+  <script src="{% static 'js/datatable/responsive.bootstrap5.min.js' %}"></script>
+  <script src="{% static 'js/datatables.js' %}"></script>
+  {% endblock %}

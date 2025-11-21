@@ -1,0 +1,132 @@
+{% load static %} {% block sidebar %}
+    <!-- ========== Left Sidebar Start ========== -->
+    <div class="vertical-menu">
+        <div data-simplebar class="h-100">
+            
+            <div id="sidebar-menu">
+                <ul class="nav flex-column flex-nowrap overflow-hidden">
+                {% for mnList in menuDtl %}
+                   
+                {% if mnList.is_exist %}
+                     <li class="nav-item">
+                        <a class="nav-link collapsed text-truncate" href="#submenu{{mnList.id}}" data-toggle="collapse" data-target="#submenu{{mnList.id}}">{{mnList.icon |safe}} <span class="d-none d-sm-inline">{{mnList.menu_name |safe}}</span></a>
+                        <div class="collapse" id="submenu{{mnList.id}}" aria-expanded="false">
+                            <ul class="flex-column pl-2 nav">
+                                {% for smnList in mnList.Submenu %}
+                                    {% if 'is_checked' in smnList and smnList.is_checked == True  %}
+                                        <li class="nav-item"><a class="nav-link py-0" href="{{smnList.submenu_url |safe}}">{{smnList.icon |safe}}{{smnList.submenu_name |safe}}</a></li>
+                                    {% endif %}
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </li>
+                {% else %}
+                    {% if 'is_checked' in mnList and mnList.is_checked == True  %}   
+                    <li class="nav-item">
+                        <a class="nav-link text-truncate" href="{{mnList.menu_url |safe}}">{{mnList.icon |safe}} <span class="d-none d-sm-inline">{{mnList.menu_name |safe}}</span></a>
+                    </li>
+                    {% endif %}
+                    
+                {% endif %}
+             
+            {% endfor %}
+
+                    <!-- <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/"><i class="fa fa-home"></i> <span class="d-none d-sm-inline">Dashboard</span></a>
+                    </li> -->
+                   <!-- <li class="nav-item">
+                         <a class="nav-link collapsed text-truncate" href="#submenu1" data-toggle="collapse" data-target="#submenu1"><i class="fa fa-table"></i> <span class="d-none d-sm-inline">Master Management</span></a>
+                        <div class="collapse" id="submenu1" aria-expanded="false">
+                            <ul class="flex-column pl-2 nav"> -->
+                               <!--  <li class="nav-item"><a class="nav-link py-0" href="/Usermanager"><i class="bx bx-user-pin"></i>User Manager</a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/subadmin"><i class="bx bx-grid"></i>Sub Admin Manager</a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/Department"><i class="bx bx-book-content"></i>Department Manager</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/new_applicant"><i class="bx bx-run"></i>Applicant Manager</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/newapplicants_email"><i class="bx bx-envelope"></i>Email to User</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/creditmanager_view"><i class="bx bx-credit-card"></i>Credit Manager</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/designationmaster"><i class="bx bx-desktop"></i>Designation Master</a></li> -->
+                                 
+                                <!-- <li class="nav-item">
+                                    <a class="nav-link  text-truncate collapsed py-1" href="#submenu1sub1" data-toggle="collapse" data-target="#submenu1sub1"><span>Customers</span></a>
+                                    <div class="collapse" id="submenu1sub1" aria-expanded="false">
+                                        <ul class="flex-column nav pl-4">
+                                            <li class="nav-item">
+                                                <a class="nav-link p-1 text-truncate" href="#">
+                                                <i class="fa fa-fw fa-clock-o"></i> Daily </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link p-1 text-truncate" href="#">
+                                                <i class="fa fa-fw fa-dashboard"></i> Dashboard </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link p-1 text-truncate" href="#">
+                                                <i class="fa fa-fw fa-bar-chart"></i> Charts </a>
+                                            </li>
+                                            <li class="nav-item">
+                                                <a class="nav-link p-1 text-truncate" href="#">
+                                                <i class="fa fa-fw fa-compass"></i> Areas </a>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </li> 
+                            </ul>
+                        </div>
+                    </li>-->
+                   <!--  <li class="nav-item">
+                        <a class="nav-link collapsed text-truncate" href="#submenu2" data-toggle="collapse" data-target="#submenu2"><i class="fa fa-table"></i> <span class="d-none d-sm-inline">Loan Management</span></a>
+                        <div class="collapse" id="submenu2" aria-expanded="false">
+                            <ul class="flex-column pl-2 nav">
+                                <li class="nav-item"><a class="nav-link py-0" href="/loan_application_status"><i class="bx bx-git-branch"></i>Loan Status</a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/loan_defaulter_list"><i class="bx bx-anchor"></i>Defaulter List</a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/loan_status"><i class="bx bx-album"></i>Payment Status</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/emi_processing_status"><i class="bx bx-voicemail"></i>EMI Process Status</a></li>
+                                 {% comment %} <li class="nav-item"><a class="nav-link py-0" href="/emi_payment_status"><i class="bx bx-window"></i>EMI Payment Status</a></li> {% endcomment %}
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/doc_template_manager"><i class="bx bx-file"></i> <span class="d-none d-sm-inline"> Document Template Manager</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/posts_mgt"><i class="fa fa-download"></i> <span class="d-none d-sm-inline">Document Management</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link collapsed text-truncate" href="#submenu3" data-toggle="collapse" data-target="#submenu3"><i class="fa fa-table"></i> <span class="d-none d-sm-inline">Business Manager</span></a>
+                        <div class="collapse" id="submenu3" aria-expanded="false">
+                            <ul class="flex-column pl-2 nav">
+                                <li class="nav-item"><a class="nav-link py-0" href="/Eligibility"><i class="bx bx-list-minus"></i>Eligibility</a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/taxprocessingfee"><i class="bx bx-list-ul"></i>Tax Processing Fee </a></li>
+                                <li class="nav-item"><a class="nav-link py-0" href="/Defaultlimit"><i class="bx bx-globe"></i>Default limit</a></li>
+                                 <li class="nav-item"><a class="nav-link py-0" href="/paymentslab"><i class="bx bx-dollar-circle"></i>Payment slab</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/email_template_page"><i class="bx bx-envelope"></i> <span class="d-none d-sm-inline">Email Template Manager</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/subadmin_permission"><i class="bx bx-id-card"></i> <span class="d-none d-sm-inline">Sub Admin Permission Master</span></a>
+                    </li>
+                     <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/payment_entry_master"><i class="bx bx-dollar-circle"></i> <span class="d-none d-sm-inline">Payment Entry Master</span></a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-truncate" href="/systemconfig_page"><i class="bx bx-globe"></i> <span class="d-none d-sm-inline">Permision</span></a>
+                    </li> -->
+                    
+                </ul>
+            </div>
+
+            <style>
+            .nav-link[data-toggle].collapsed:after {
+            content: " ▾";
+            }
+            .nav-link[data-toggle]:not(.collapsed):after {
+            content: " ▴";
+            }
+            </style>
+            <!-- Sidebar -->
+        </div>
+    </div>
+    <!-- Left Sidebar End -->
+{% endblock %}

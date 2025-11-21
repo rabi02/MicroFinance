@@ -1,0 +1,98 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Edit Department details</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" id="manage_department" onsubmit="return validateForm()">
+                        {% csrf_token %}
+                        <div class="row">
+                            {% for field in form %}
+                                {% if field.name == 'Department' or field.name == 'Employees' %}
+                                    <div class="col-sm-6">
+                                        <div class="form-group">
+                                            <label for="{{ field.id_for_label }}" class="col-form-label">{{ field.label }}</label>
+                                            {{ field|add_class:'form-control' }}
+                                            <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+                                        </div>
+                                    </div>
+                                  {% else %}                                
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col">
+                                                <label for="{{ field.id_for_label }}" class="">{{ field.label }}</label>
+                                                <div>
+                                                    {{ field }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <br></br>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="text-center">
+                                    <button type="submit" id="submit-btn" class="btn btn-primary custom-btn" onclick="return confirm('Are you sure you want to change this record?');">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    
+<style>
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+
+    .newpage-header {
+        padding: 5px;
+        font-weight: 600;
+    }
+
+    select.form-control {
+        width: 100%;
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+</style>
+<script>
+    function validateForm() {
+        // Disable the submit button to prevent multiple submissions
+        document.getElementById("submit-btn").disabled = true;
+
+        // You can also display a loading spinner or show a message here
+
+        // Allow the form submission to continue
+        return true;
+    }
+</script>
+{% endblock %}

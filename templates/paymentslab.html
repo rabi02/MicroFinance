@@ -1,0 +1,142 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<div class="card">
+  <div class="card-body">
+  <form method="POST" action="{% url 'paymentslab' %}" id="payment-slab-form">
+    {% csrf_token %}
+    
+  <div class="row">
+    {% for field in form %}
+      {% if field.name == 'income_type' %}
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}" class="col-form-label">{{ field.label }}</label>
+            <select class="form-control" name="{{ field.name }}" id="{{ field.id_for_label }}">
+              <option value="" selected disabled>Select type</option>
+              <option value="Business">Business</option>
+              <option value="Salaried">Salaried</option>
+            </select>
+            <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+          </div>
+        </div>
+      {% elif field.name == 'monthly_slab' or field.name == 'max_disbursal_amount' %}
+        <div class="col-sm-3">
+          <div class="form-group">
+            <label for="{{ field.id_for_label }}" class="col-form-label">{{ field.label }}</label>
+            {{ field|attr:"class:form-control" }}
+            <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+          </div>
+        </div>
+      {% else %}
+        <div class="col-sm-12">
+          <div class="row">
+            <div class="col">
+              <label for="{{ field.id_for_label }}" class="">{{ field.label }}</label>
+              <div>
+                {{ field }}
+              </div>
+            </div>
+          </div>
+        </div>
+      {% endif %}
+    {% endfor %}
+    <div class="col-sm-3">
+      <div class="form-group">
+        <button type="submit" class="btn btn-primary custom-btn" onclick="return confirm('Are you sure you want to submit this record?');" style="margin-top: 50px;">Save</button>
+      </div>
+    </div>
+  </div>
+</form>
+
+<br></br>
+
+<div class="row">
+  <div class="col">
+    <div class="d-flex">
+      <button class="btn btn-dark toggleButton flex-grow-1 custom-button rounded-0 border-end-0" data-income-type="Business">Business</button>
+      <button class="btn btn-dark toggleButton flex-grow-1 custom-button rounded-0 border-start-0" data-income-type="Salaried">Salaried</button>
+    </div>
+  </div>
+</div>
+<br>
+<div class="card">
+  <div class="card-body">
+    <div class="table-responsive">
+      <table class="table custom-table align-middle table-nowrap table-check" id="paymentSlabTable">
+        <thead class="table-light">
+          <tr>
+            <th class="align-middle">Monthly Slab</th>
+            <th class="align-middle">Max Disbursal Amount</th>
+            <th class="align-middle">Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for payment_slab in payment_slabs %}
+          <tr class="incomeTypeRow">
+            <td class="align-middle" data-income-type="{{ payment_slab.income_type }}">{{ payment_slab.monthly_slab }}</td>
+            <td class="align-middle">{{ payment_slab.max_disbursal_amount }}</td>
+            <td>
+              <a alt="Edit" title="Edit" href="{% url 'edit4' payment_slab.id %}" style="font-size:15px" class="fa fa-edit" role="button" aria-pressed="true" ></a>&nbsp;&nbsp;
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>      
+    </div>
+  </div>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  $(document).ready(function() {
+    $('#paymentSlabTable').hide(); // Hide the table initially
+
+    $('.toggleButton').click(function() {
+      var selectedIncomeType = $(this).data('income-type');
+      $('td[data-income-type]').each(function() {
+        var incomeType = $(this).data('income-type');
+        if (selectedIncomeType === 'all' || incomeType === selectedIncomeType) {
+          $(this).parent().show();
+        } else {
+          $(this).parent().hide();
+        }
+      });
+      $('#paymentSlabTable').show(); // Show the table when toggling
+    });
+  });
+</script>
+
+<style>
+  .custom-btn {
+    height: 28px;
+    line-height: 28px; /* Center the text vertically */
+    padding: 0 10px; /* Adjust the left and right padding as needed */
+    font-size: 14px; /* Adjust the font size as needed */
+}
+
+.custom-table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+}
+
+.custom-table th,
+.custom-table td {
+  border: 1px solid #888888;
+  padding: 0;
+  text-align: center;
+}
+
+.custom-table th {
+  border-top: 1px solid #888888;
+  border-bottom: 1px solid #888888;
+}
+
+.custom-button {
+  border: 2px solid silver;
+}
+</style>
+{% endblock %}

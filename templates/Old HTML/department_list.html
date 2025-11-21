@@ -1,0 +1,68 @@
+{% extends 'base.html' %} 
+
+{% block pageContent %}
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;" >Department manager</h4>
+      </div>
+    </div>
+  </div>
+<style>
+  .newpage-header{
+		padding:5px;
+		font-weight:800;
+	}
+</style>
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12">
+      <h3 class="text-left newpage-header">Add Department</h3>
+  
+      <form id="employee-form" method="POST" action="{% url 'departmentlist' %}">
+        {% csrf_token %}
+        <select name="department_name" id="department_name">
+            <option value="" disabled selected>Select a value</option>
+            {% for row in column_values %}
+            <option value="{{ row.Department }}">{{ row.Department }} ({{ row.count }})</option>
+            {% endfor %}
+        </select>
+        <br><br><br>
+        <div class="col-sm-12 col-md-12 col-sm-12">
+            <div class="text-center">
+                <button type="submit" class="submit-button"><b>Submit</b></button>
+                <br><br>
+            </div>
+        </div>
+    </form>
+    <style>
+      .submit-button {
+        margin-top: 20px;
+        margin-left: -320px;
+        padding: 10px 20px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      
+  </style>
+  </div>
+    </form>
+  </div>
+
+  <style>
+    div select {
+      width: 600px;
+      height: 40px;
+    }
+  </style>
+  
+
+
+{% endblock pageContent %}
+
+
+
+

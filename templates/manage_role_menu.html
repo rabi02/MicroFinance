@@ -1,0 +1,114 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<div class="card">
+    {% if messages %}
+    <ul class="messages">
+        {% for message in messages %}
+            <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message|slice:"1:" }}</li>
+        {% endfor %}
+    </ul>
+{% endif %}
+    <div class="col-4">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h5 class="mb-sm-0 font-size-18" style="margin-top: 20px;">Manage Role Menu</h5>
+        </div>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{% url 'manage_role_menu' %}" id="manage-role-menu-form">
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-2"></div>
+                <div class="col-6">
+                    <div class="form-group">
+                        
+                        <select name="Department" id="Department" class="form-control" required>
+                            <option value="">- Select Department -</option>
+                            {% for department in department_list %}
+                                <option value="{{ department.id }}" {% if department.id == Department %} selected="selected" {% endif %} >{{ department.Department }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                </div>
+                <div class="col-2">
+                    <button type="submit" class="btn btn-primary" name="Search">Search</button>
+                </div>
+                <div class="col-2"></div>
+            </div>
+        </form>
+        <br>
+        {% if UserMan_list %}
+        <form method="POST" action="{% url 'SaveRoleMenu' %}" id="manage-role-menu-form">
+            <input type="hidden" name="department_id" id="department_id" value="{{Department}}">
+            {% csrf_token %}
+            {% for mnList in UserMan_list %}
+                
+                {% if mnList.Submenu %}
+                   <b>{{mnList.menu_name}}:</b>
+                
+                    {% for smnList in mnList.Submenu %}
+                        <div class="form-check" style="padding-left: 3.25rem !important;">
+                            <input class="form-check-input" type="checkbox" name="sub_menu_id[]" autofocus="selectme(2)" value="{{mnList.id}}:{{smnList.id}}" id="{{mnList.id}}-{{smnList.id}}" {% if 'is_checked' in smnList and smnList.is_checked == True  %} checked="true" {% endif %}>
+                             
+                            <label class="form-check-label" for="permission-1">{{smnList.submenu_name}}</label>
+                        </div> 
+                    {% endfor %}
+                {% else %}
+                    <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="menu_id[]" value="{{mnList.id}}" id="{{mnList.id}}" {% if 'is_checked' in mnList and mnList.is_checked == True  %} checked="true" {% endif %}>
+                            <label class="form-check-label" for="permission-1">{{mnList.menu_name}}</label>
+                        </div>
+                {% endif %}
+             
+            {% endfor %}
+            <br></br>
+            <div class="col-sm-12 text-center">
+                <div class="form-group">
+                    <button type="submit" class="btn btn-primary custom-btn" name="submit" onclick="return confirm('Are you sure you want to submit this record?');">Submit</button>
+                </div>
+            </div>
+        </form>
+        {% endif %}
+    </div>    
+</div>   
+
+<style>
+.custom-btn {
+    height: 28px;
+    line-height: 28px;
+    padding: 0 10px;
+    font-size: 14px;
+}
+.permission-checkbox {
+    display: none;
+}
+
+.messages {
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+.messages li {
+    display: inline-block;
+    list-style-type: none;
+    margin: 10px;
+    padding: 10px;
+    background-color: #dff0d8;
+    color: #3c763d;
+    border-radius: 4px;
+}
+
+
+</style>
+<script>
+    selectme(myid){
+        alert(my_id)
+       document.getElementById(myid).checked = true;
+    }
+</script>
+
+{% endblock %}

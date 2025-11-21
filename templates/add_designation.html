@@ -1,0 +1,43 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+<div class="row">
+  <div class="col-4">
+      <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+          <h4 class="mb-sm-0 font-size-18" style="margin-top: 50px;">Add Designation</h4>
+      </div>
+  </div>
+  {% if error_message %}
+  <div class="alert alert-danger mt-3" role="alert">
+    {{ error_message }}
+  </div>
+  {% endif %}
+</div>
+  <div class="card">
+    <div class="card-body">
+        <div class="row mb-2">
+        <div class="col-sm-4"></div>
+        <form method="POST" action="{% url 'add_user_designation' %}">
+          {% csrf_token %}
+          <div class="form-group">
+            <label for="designation_name">Designation Name:</label>
+            <input type="text" class="form-control custom-width" style="width: 800px;" id="designation_name" name="designation_name" placeholder="Enter designation name" required>
+        </div>        
+          <button type="submit" class="btn btn-primary custom-btn">Submit</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+  
+
+<style>
+  .custom-btn {
+      height: 30px;
+      line-height: 30px; /* Center the text vertically */
+      padding: 0 10px; /* Adjust the left and right padding as needed */
+      font-size: 14px; /* Adjust the font size as needed */
+  }
+</style>
+{% endblock %}

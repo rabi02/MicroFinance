@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block pageContent %}
+
+
+<h4>Upload file:</h4>
+<form method="POST" enctype="multipart/form-data" id="csv_form" action="{% url 'upload_file2' %}">
+  {% csrf_token %}
+  <div class="form-group">
+    <label for="csv_file"></label>
+    <input type="file" class="form-control" id="csv_file" name="csv_file" style="display:none;">
+  </div>
+  <button type="button" class="btn btn-primary" id="upload_csv">Upload</button>
+  <button type="submit" style="display:none;" id="submit_csv">Submit</button>
+</form>
+
+<script>
+  document.getElementById("upload_csv").addEventListener("click", function() {
+    document.getElementById("csv_file").click();
+  });
+
+  document.getElementById("csv_file").addEventListener("change", function() {
+    document.getElementById("submit_csv").click();
+  });
+
+  document.getElementById("csv_form").addEventListener("submit", function(event) {
+    event.preventDefault();
+    var form = document.getElementById('csv_form');
+    var formData = new FormData(form);
+    var xhr = new XMLHttpRequest();
+    xhr.onreadystatechange = function() {
+      if (xhr.readyState === 4) {
+        var response = JSON.parse(xhr.responseText);
+        if (xhr.status === 200) {
+          alert(response.message);
+          window.location.href = '/subadmin';
+        } else {
+          alert(response.message);
+        }
+      }
+    };
+    xhr.open('POST', '{% url "upload_file2" %}');
+    xhr.send(formData);
+  });
+</script>
+
+
+
+  
+  
+
+{% endblock pageContent %}

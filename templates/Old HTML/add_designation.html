@@ -1,0 +1,63 @@
+{% extends 'base.html' %} 
+{% block pageContent %}
+
+<form action="#" method="post">
+{% csrf_token %}
+{% load static %}
+    <div class="col-sm-12 col-md-12 col-sm-12 ">
+        <div class="row">
+            <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                <label class="form-label">Add designation</label>
+                <input type="text" class="form-control" id="Designation" name="Designation" required>    
+            </div>
+            <br>
+            <br>
+            <div class="col-sm-8 col-md-8 col-sm-8 ">
+                <div class="text-center">
+                    <button type="submit" class="submit-button" onclick="addUser()"><b>Submit</b></button><br>
+                    </div>
+                </div>
+            </form>
+            {% if error_message %}
+    <script>
+        alert('{{ error_message|striptags }}');
+    </script>
+{% endif %}
+
+
+<script>
+    function addUser() {
+        // Get the values from the form inputs
+        var designation = document.getElementById("Designation").value;
+        var date = new Date();
+        var dateString = date.toLocaleString();
+
+        // Get the table element from the usermanagement.html page
+        var userTable = window.opener.document.getElementById("userTable");
+
+        // Create a new row for the user
+        var newRow = userTable.insertRow(-1);
+
+        // Insert the user data into the new row
+        newRow.insertCell(0).innerHTML = dateString;
+        newRow.insertCell(1).innerHTML = designation;
+        
+        // Close the form window
+        window.close();
+    }
+</script>
+
+<style>
+    .submit-button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+      
+</style>
+
+{% endblock pageContent %}

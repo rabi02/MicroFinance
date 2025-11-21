@@ -1,0 +1,321 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12">
+      <h3 class="text-left newpage-header" >Business logic manager</h3>
+      </div>
+        </div>
+        </div>
+<button id="eligibility-btn" style="background-color: gray; color: white; padding: 10px; cursor: pointer;">Eligibility</button>
+<div id="eligibility-results" style="position:absolute; top:150px; right:0; width:50%; display:none;">
+    <p>Minimum earning for eligibility (Business): <input type="text" class="form-control" id="business-earning" />.</p>
+    <p>Minimum earning for eligibility (Salaried): Rs <input type="text" class="form-control"  id="salaried-earning" />.</p>
+    <p>Minimum age for eligibility: 
+      <select id="min-age">
+        <option value="21">21</option>
+        <option value="22">22</option>
+        <option value="23">23</option>
+        <option value="24">24</option>
+      </select>
+    </p>
+    <p>Minimum Cibil Eligibility code: <input type="text" class="form-control" id="cibil-code" /></p>
+    <p>Select financial year: 
+      <select id="financial-year">
+        <option value="Jan-2021">Jan-2021</option>
+        <option value="Feb-2021">Feb-2021</option>
+        <option value="Mar-2021">Mar-2021</option>
+        <option value="Apr-2021">Apr-2021</option>
+        <option value="Jan-2022">Jan-2022</option>
+        <option value="Feb-2022">Feb-2022</option>
+        <option value="Mar-2022">Mar-2022</option>
+        <option value="Apr-2022">Apr-2022</option>
+        <option value="Jan-2023">Jan-2023</option>
+        <option value="Feb-2023">Feb-2023</option>
+        <option value="Mar-2023">Mar-2023</option>
+        <option value="Apr-2023">Apr-2023</option>
+      </select>
+    </p>
+  </div>
+  
+
+<div style="display: flex;">
+<div>
+    <button id="tax-btn" style="background-color: gray; color: white; padding: 10px; cursor: pointer;margin-top: 1%;">tax-fee</button>
+  </div>
+</div>
+  
+  <div id="tax-fee-results" style="display:none; float:right; margin-right: 10%;">
+    <p>Tax amount to levy to customer:
+      <select id="tax-amount">
+        <option value="18">18%</option>
+        <option value="20">20%</option>
+        <option value="22">22%</option>
+      </select>
+    </p>
+    <p>Processing Fee:
+      <select id="processing-fee">
+        <option value="4">4%</option>
+        <option value="5">5%</option>
+        <option value="6">6%</option>
+      </select>
+    </p>
+  </div>
+  <div style="display: flex;">
+  <div>
+    <button id="Default_limit-btn" style="background-color: gray; color: white; padding: 10px; cursor: pointer;margin-top: 1%;">Default limit</button>
+  </div>
+</div>
+  <div id="Default_limit-results" style="display:none; float:right; top:-100px margin-right: 10%;">
+    <p>Maximum Extension of EMI:
+      <select id="Default-amount">
+        <option value="3">3 days</option>
+        
+      </select>
+    </p>
+    <p>Maximum Extension to mark as defaulter:
+      <select id="Default-max">
+        <option value="60">60 days</option>
+        
+      </select>
+    </p>
+    <p>Maximum Extension to mark dispute account:
+        <select id="dispute-max">
+          <option value="60">60 days</option>
+          
+        </select>
+      </p>
+  </div>
+  <div style="display: flex;">
+    <div style="border: 1px solid black; width: 200px; margin-top: 5px;">
+        <div id="payment-btn" style="background-color: gray; color: white; padding: 10px; cursor: pointer;">
+            Payment Slab/type
+        </div>
+    </div>
+    <div id="buttons-container" style="display: flex; justify-content: center; align-items: center; margin-left: 300px;">
+        <button id="salaried" style="display: none; border: 1px solid black; width: 200px; margin-bottom: 10px; background-color: white; color: black; padding: 10px;">
+            Salaried
+        </button>
+        <button id="business" style="display: none; border: 1px solid black; width: 200px; margin-bottom: 10px;margin-left:210px;margin-top: -53px; background-color: white; color: black; padding: 10px;">
+            Business
+        </button>
+    </div>
+</div>
+
+
+
+<div id="salarySlab" style="display: none; margin-top: 10px;margin-left: 550px;">
+    <table>
+        <tr>
+            <th>Salary slab (Monthly)</th>
+            <th>Max disbursal amount</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>Rs.500 - Rs.1,000</td>
+            <td>Rs.5,000</td>
+            <td><button onclick="editRow(this)">Edit</button></td>
+
+        </tr>
+        <tr>
+            <td>Rs.1,000 - Rs.2,000</td>
+            <td>Rs.10,000</td>
+            <td><button onclick="editRow(this)">Edit</button></td>
+
+        </tr>
+    </table>
+</div>
+
+<div id="businessSlab" style="display: none; margin-top: 10px;margin-left: 550px;">
+    <table>
+        <tr>
+            <th>Business slab (Monthly)</th>
+            <th>Max disbursal amount</th>
+            <th>Action</th>
+        </tr>
+        <tr>
+            <td>Rs.500 - Rs.1,000</td>
+            <td>Rs.5,000</td>
+            <td><button onclick="editRow(this)">Edit</button></td>
+
+        </tr>
+        <tr>
+            <td>Rs.1,000 - Rs.2,000</td>
+            <td>Rs.10,000</td>
+            <td><button onclick="editRow(this)">Edit</button></td>
+
+        </tr>
+    </table>
+</div>
+
+  <style>
+
+    #Payment-type-buttons {
+        display: flex;
+        justify-content: center;
+        position: absolute;
+        top: 0;
+        width: 100%;
+      }
+      
+      #Payment-type-buttons button {
+        margin: 1rem;
+      }
+      
+      
+</style>
+
+
+
+  
+  <script>
+    const eligibilityBtn = document.getElementById("eligibility-btn");
+    const eligibilityResults = document.getElementById("eligibility-results");
+  
+    eligibilityBtn.addEventListener("click", function() {
+      // Hide tax-fee results
+      const taxFeeResults = document.getElementById("tax-fee-results");
+      taxFeeResults.style.display = "none";
+      defaultlimitresults.style.display = "none";
+      paymentcontainer.style.display = "none";
+
+  
+      if (eligibilityResults.style.display === "none") {
+        eligibilityResults.style.display = "block";
+      } else {
+        eligibilityResults.style.display = "none";
+      }
+    });
+  
+    const taxBtn = document.getElementById("tax-btn");
+    const taxFeeResults = document.getElementById("tax-fee-results");
+  
+    taxBtn.addEventListener("click", function() {
+      // Hide eligibility results
+      eligibilityResults.style.display = "none";
+      defaultlimitresults.style.display = "none";
+      paymentcontainer.style.display = "none";
+
+  
+      if (taxFeeResults.style.display === "none") {
+        taxFeeResults.style.display = "block";
+      } else {
+        taxFeeResults.style.display = "none";
+      }
+    });
+
+    const defaultlimitbtn = document.getElementById("Default_limit-btn");
+    const defaultlimitresults = document.getElementById("Default_limit-results");
+  
+    defaultlimitbtn.addEventListener("click", function() {
+      // Hide eligibility results
+      eligibilityResults.style.display = "none";
+    
+      taxFeeResults.style.display = "none";
+      paymentcontainer.style.display = "none";
+
+  
+      if (defaultlimitresults.style.display === "none") {
+        defaultlimitresults.style.display = "block";
+      } else {
+        defaultlimitresults.style.display = "none";
+      }
+    });
+    const paymentbtn = document.getElementById("payment-btn");
+    const paymentcontainer = document.getElementById("buttons-container");
+    const salarySlab = document.getElementById("salarySlab");
+    const businessSlab = document.getElementById("businessSlab");
+    const salariedButton = document.getElementById("salaried");
+    const businessButton = document.getElementById("business");
+
+    // Add event listeners to the salaried and business buttons
+    salariedButton.addEventListener("click", function() {
+    salarySlab.style.display = "block";
+    businessSlab.style.display = "none";
+    });
+
+    businessButton.addEventListener("click", function() {
+    businessSlab.style.display = "block";
+    salarySlab.style.display = "none";
+    });
+
+    paymentbtn.addEventListener("click", function() {
+    eligibilityResults.style.display = "none";
+    taxFeeResults.style.display = "none";
+    defaultlimitresults.style.display = "none";
+
+    if (paymentcontainer.style.display === "none") {
+        paymentcontainer.style.display = "block";
+        salariedButton.style.display = "block";
+        businessButton.style.display = "block";
+    } else {
+        paymentcontainer.style.display = "none";
+        salariedButton.style.display = "none";
+        businessButton.style.display = "none";
+        salarySlab.style.display = "none";
+        businessSlab.style.display = "none";
+    }
+    });
+
+    function showSalaried() {
+    if (salarySlab.style.display === "block") {
+        salarySlab.style.display = "none";
+        salariedButton.style.backgroundColor = "white";
+        salariedButton.style.color = "black";
+    } else {
+        salarySlab.style.display = "block";
+        businessSlab.style.display = "none";
+        salariedButton.style.backgroundColor = "gray";
+        businessButton.style.backgroundColor = "white";
+        salariedButton.style.color = "white";
+        businessButton.style.color = "black";
+    }
+    }
+
+    function showBusiness() {
+    if (businessSlab.style.display === "block") {
+        businessSlab.style.display = "none";
+        businessButton.style.backgroundColor = "white";
+        businessButton.style.color = "black";
+    } else {
+        salarySlab.style.display = "none";
+        businessSlab.style.display = "block";
+        salariedButton.style.backgroundColor = "white";
+        businessButton.style.backgroundColor = "gray";
+        salariedButton.style.color = "black";
+        businessButton.style.color = "white";
+    }
+    }
+
+
+
+
+
+
+    
+    
+
+    function editRow(button) {
+        // Get the row that contains the "Edit" button
+        var row = button.parentNode.parentNode;
+    
+        // Get the columns of the row
+        var columns = row.getElementsByTagName("td");
+    
+        // Get the current values in the columns
+        var salarySlab = columns[0].innerHTML;
+        var maxDisbursalAmount = columns[1].innerHTML;
+    
+        // Display a form or a prompt for the user to enter the new values
+        var newSalarySlab = prompt("Enter the new salary slab", salarySlab);
+        var newMaxDisbursalAmount = prompt("Enter the new max disbursal amount", maxDisbursalAmount);
+    
+        // Update the values in the table
+        columns[0].innerHTML = newSalarySlab;
+        columns[1].innerHTML = newMaxDisbursalAmount;
+    }
+
+
+  </script>
+  {% endblock %} 

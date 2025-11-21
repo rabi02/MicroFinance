@@ -1,0 +1,158 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Edit Sub Menu details</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" id="submenu-form">
+                        {% csrf_token %}
+                        <div class="row">
+                            {% for field in form %}
+                            {% if field.name == 'menu_id' %}
+                            <div class="col-sm-6">
+                                <div class="form-group">
+                                    <label for="{{ field.id_for_label }}" class="col-form-label">Menu Name:</label>  <!-- Updated label text -->
+                                    {{ field|add_class:'form-control' }}
+                                    <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+                                </div>
+                            </div>
+                            {% elif field.name == 'submenu_name' or field.name == 'submenu_url' or field.name == 'submenu_order' or field.name == 'icon' %}
+                                <div class="col-sm-6">
+                                    <div class="form-group">
+                                        <label for="{{ field.id_for_label }}" class="col-form-label">{{ field.label }}</label>
+                                        {{ field|add_class:'form-control' }}
+                                        <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+                                    </div>
+                                </div>
+                                    {% elif field.name == 'is_active' %}
+                                    <div class="col-sm-4">
+                                        <div class="form-group" style="margin-top: 45px; margin-left: 50px;">
+                                            <label for="{{ field.id_for_label }}" class="col-form-label">{{ field.label }}</label>
+                                            <div class="form-check form-check-inline">
+                                                {% for choice in field %}
+                                                    <div class="form-check">
+                                                        {{ choice.tag }}
+                                                        <label class="form-check-label active-inactive-label">
+                                                            {{ choice.choice_label }}
+                                                        </label>
+                                                    </div>
+                                                {% endfor %}
+                                            </div>
+                                            <small id="{{ field.id_for_label }}-error" class="form-text text-danger"></small>
+                                        </div>
+                                    </div>
+                                {% else %}                                
+                                    <div class="col-sm-12">
+                                        <div class="row">
+                                            <div class="col">
+                                                <label for="{{ field.id_for_label }}" class="">{{ field.label }}</label>
+                                                <div>
+                                                    {{ field }}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+                        <br></br>
+                        <div class="col-sm-12">
+                            <div class="form-group">
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary custom-btn" onclick="return confirm('Are you sure you want to change this record?');">Save</button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>    
+<style>
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+
+    .newpage-header {
+        padding: 5px;
+        font-weight: 600;
+    }
+
+    select.form-control {
+        width: 100%;
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .active-inactive-radio:checked + .active-inactive-label.active {
+        color: #ffffff; /* Color for active button text */
+        background-color: #007bff; /* Color for active button background */
+    }
+    
+    .active-inactive-radio:checked + .active-inactive-label.inactive {
+        color: #000000; /* Color for inactive button text */
+        background-color: #ffffff; /* Color for inactive button background */
+    }
+    
+    
+</style>
+
+<script src="{% static 'jquery.js' %}"></script>
+<script src="{% static 'bootstrap.js' %}"></script>
+<script>
+    $(document).ready(function() {
+        $('form').submit(function(e) {
+            var isValid = true;
+            validateMonthlyslab();
+            validateMaxdisbursalamount();
+
+            // Add validation rules for each field
+            {% for field in form %}
+            {% if field.name == 'Department_name' %}
+            if ($('#id_{{ field.auto_id }}').val().trim() == '') {
+                $('#id_{{ field.auto_id }}').addClass('is-invalid');
+                isValid = false;
+            }
+            {% elif field.name == 'Num_employees' %}
+            if ($('#id_{{ field.auto_id }}').val().trim() == '') {
+                $('#id_{{ field.auto_id }}').addClass('is-invalid');
+                isValid = false;
+            }
+            {% endif %}
+            {% endfor %}
+
+            if (!isValid) {
+                e.preventDefault();
+            }
+        });
+    });
+
+</script>
+
+
+{% endblock %}

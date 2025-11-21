@@ -1,0 +1,105 @@
+{% extends 'partials/base_popup.html' %}
+{% load static %}
+{% load customfilter %}
+{% block contents %}
+<div class="container-fluid">
+  <form action="" id="post-form">
+    {% csrf_token %}
+    <input class="form-control" type="hidden" name="id" value="{{ post.id }}">
+    <input class="form-control" type="hidden" name="user" value="{% if not post %}{{ user.id }}{% else %}{{ post.user.id }}{% endif %}">
+    <div class="form-group mb-3">
+      <label for="title" class="control-label">Document Name</label>
+      <input type="text" class="form-control" id="title" name="title" value="{{ post.title }}" required>
+    </div>
+    <div class="form-group mb-3">
+      <label for="type" class="control-label">Type</label>
+      <input type="text" class="form-control" id="type" name="type" value="{{ post.type }}" required>
+    </div>
+    <div class="form-group mb-3">
+      <label for="description" class="control-label">Department</label>
+      <textarea class="form-control" name="description" id="description" rows="5" required>{{ post.description }}</textarea>
+    </div>
+    <div class="form-group mb-3">
+      <label for="file_path" class="control-label">File</label>
+      <input type="file" class="form-control" id="file_path" name="file_path" value=""
+        accept='image/*, video/*, audio/*, application/pdf, text/csv, text/plain, application/zip, .docs,.doc, application/ppt, .ppt'
+        {% if not post %} required {% endif %}>
+      <small class="text-muted"><i>Accept Only: image/*, video/*, audio/*, application/pdf, text/csv, text/plain, application/zip, .docs,.doc, application/ppt, .ppt, .pptx</i></small>
+      {% if post.file_path %}
+      <div><small><span class="text-muted">Current File:</span> <a href="{{ post.file_path.url }}" target="_blank">{{ post.file_path|replaceBlank:"NEWFOLDER/" }}</a></small> </div>
+      {% endif %}
+    </div>
+    <div class="form-group mb-3 text-center">
+      <button type="reset" class="btn btn-primary custom-btn">Reset</button>
+      <button type="submit" class="btn btn-primary custom-btn"><i class=""></i>Save</button>
+    </div>
+  </form>
+</div>
+<style>
+  .custom-btn {
+      height: 30px;
+      line-height: 30px; /* Center the text vertically */
+      padding: 0 10px; /* Adjust the left and right padding as needed */
+      font-size: 14px; /* Adjust the font size as needed */
+  }
+</style>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script>
+  function start_loader() {
+    // Code to start the loader animation or show a loading message
+  }
+
+  function end_loader() {
+    // Code to stop the loader animation or hide the loading message
+  }
+
+  $(function () {
+    $('#post-form').submit(function (e) {
+      e.preventDefault();
+      var _this = $(this);
+      $('.err-msg').remove();
+      var el = $('<div>');
+      el.addClass("alert alert-danger err-msg");
+      el.hide();
+      if (_this[0].checkValidity() == false) {
+        _this[0].reportValidity();
+        return false;
+      }
+      start_loader();
+      $.ajax({
+        url: "{% url 'save-post' %}",
+        data: new FormData($(this)[0]),
+        cache: false,
+        contentType: false,
+        processData: false,
+        method: 'POST',
+        type: 'POST',
+        dataType: 'json',
+        error: function (err) {
+          console.log(err);
+          alert("An error occurred", 'error');
+          end_loader();
+        },
+        success: function (resp) {
+          if (typeof resp == 'object' && resp.status == 'success') {
+            el.removeClass("alert alert-danger err-msg ");
+            location.reload();
+          } else if (resp.status == 'failed' && !!resp.msg) {
+            el.html(resp.msg);
+          } else {
+            el.text("An error occurred", 'error');
+            end_loader();
+            console.error(resp);
+          }
+          _this.prepend(el);
+          el.show('slow');
+          $("html, body, .modal ").scrollTop(0);
+          end_loader();
+          window.close();
+          window.opener.location.href = "/posts_mgt";
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<style>
+  .active-inactive-label {
+    margin-right: 20px;
+}
+.form-group {
+  margin-bottom: 25px;
+}
+</style>
+<head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'path/to/your/css/file.css' %}">
+  </head>
+<div class="card">
+    <div class="col-4">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+          <h5 class="mb-sm-0 font-size-18" style="margin-top: 20px;">Manage Sub Menu</h5>
+    </div>
+  </div>
+  <div class="card-body">
+    <form method="POST" action="{% url 'manage_submenu' %}" id="manage-submenu-form">
+        {% csrf_token %}
+        <div class="row">
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="menu_id" class="col-form-label">Menu Name:</label>
+                    <select name="menu_id" id="menu_id" class="form-control" required>
+                        <option value="">-select-</option>
+                        {% for menu in manage_menu_items %}
+                        <option value="{{ menu.id }}">{{ menu.menu_name }}</option>
+                        {% endfor %}
+                    </select>
+                    
+                    <small id="menu_id-error" class="form-text text-danger"></small>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="submenu_name" class="col-form-label">Submenu Name:</label>
+                    <input type="text" name="submenu_name" id="submenu_name" class="form-control" required>
+                    <small id="submenu_name-error" class="form-text text-danger"></small>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="submenu_url" class="col-form-label">Submenu URL:</label>
+                    <input type="text" name="submenu_url" id="submenu_url" class="form-control" required>
+                    <small id="submenu_url-error" class="form-text text-danger"></small>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="submenu_order" class="col-form-label">Submenu Order:</label>
+                    <input type="number" name="submenu_order" id="submenu_order" class="form-control" required>
+                    <small id="submenu_order-error" class="form-text text-danger"></small>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group">
+                    <label for="icon" class="col-form-label">Icon:</label>
+                    <input type="text" name="icon" id="icon" class="form-control">
+                    <small id="icon-error" class="form-text text-danger"></small>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="form-group" style="margin-top: 45px;margin-left: 25px;">
+                    <label class="col-form-label status-label">Status:</label>
+                    <div class="form-check form-check-inline">
+                        <label class="form-check-label active-inactive-label">
+                            <input type="radio" name="is_active" value="0" checked>
+                            Active
+                        </label>
+                        <label class="form-check-label active-inactive-label">
+                            <input type="radio" name="is_active" value="1">
+                            Inactive
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <div class="col-sm-12 text-center">
+            <div class="form-group">
+                <button type="submit" class="btn btn-primary custom-btn" onclick="return confirm('Are you sure you want to submit this record?');">Add Submenu</button>
+            </div>
+        </div>
+    </form>
+    
+    <div class="card">
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table custom-table align-middle table-nowrap table-check" id="ManagemenuTable">
+                    <thead>
+                        <tr>
+                            
+                            <th class="align-middle">Menu Name</th>
+                            <th class="align-middle">Sub Menu Name</th>
+                            <th class="align-middle">Sub Menu URL</th>
+                            <th class="align-middle">Order</th>
+                            <th class="align-middle">Status</th>
+                            <th class="align-middle">Edit</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for manage_submenu in submenu %}
+                        <tr class="Managemenurow">
+                            
+                            <td class="align-middle">{{manage_submenu.Menu.menu_name}}</td>
+                            <td class="align-middle">{{ manage_submenu.submenu_name }}</td>
+                            <td class="align-middle">{{ manage_submenu.submenu_url }}</td>
+                            <td class="align-middle">{{ manage_submenu.submenu_order }}</td>
+                            <td class="align-middle">
+                                {% if manage_submenu.is_active %}
+                                Inactive
+                                {% else %}
+                                Active
+                                {% endif %}
+                            </td>
+                            <td>
+                                <a alt="Edit" title="Edit" href="{% url 'editmanagesubmenu' manage_submenu.id %}" style="font-size:15px" class="fa fa-edit" role="button" aria-pressed="true"></a>&nbsp;&nbsp;
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>                                
+            </div>
+        </div>
+    </div>    
+
+<style>
+  .custom-btn {
+      height: 28px;
+      line-height: 28px; /* Center the text vertically */
+      padding: 0 10px; /* Adjust the left and right padding as needed */
+      font-size: 14px; /* Adjust the font size as needed */
+  }
+  
+  .table thead {
+    background-color: #888888;
+    color: black;
+}
+
+.table thead th {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.custom-table {
+    border-collapse: separate;
+    border-spacing: 0;
+    width: 100%;
+}
+
+.custom-table th,
+.custom-table td {
+    border: 1px solid silver; /* Change border color to silver */
+    padding: 10px; /* Add padding to cells for better spacing */
+}
+  </style>
+{% endblock %}

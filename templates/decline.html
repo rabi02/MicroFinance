@@ -1,0 +1,128 @@
+{% extends 'partials/base_popup.html' %}
+{% load static %}
+{% block contents %}
+<!-- Tabs content -->
+<style type="text/css">
+    .text10{
+        font-size: 13px;
+        font-weight: 700;
+    }
+</style>
+<ul class="nav nav-tabs nav-fill mb-3" id="ex1" role="tablist">
+  <li class="nav-item" role="presentation">
+    <a id="approve-link" class="text-primary" data-mdb-toggle="tab" href="/loan/approve/{{ customer_id }}/" role="tab" aria-controls="ex2-tabs-1" aria-selected="true">Approve</a>
+  </li>
+  
+  <script>
+    // Define the click handler function
+    function handleClick(event) {
+      // Remove the event listener to prevent multiple clicks
+      event.target.removeEventListener('click', handleClick);
+    }
+  
+    // Add the click event listener to the "Approve" link
+    document.getElementById('approve-link').addEventListener('click', handleClick);
+  </script>
+  
+  <li class="nav-item" role="presentation">
+    <a id="decline-link" class="nav-link text-danger active" data-mdb-toggle="tab"  role="tab" aria-controls="ex2-tabs-2" aria-selected="false">Decline</a>
+  </li>
+  
+  <script>
+    // Define the click handler function
+    function handleClick(event) {
+      // Remove the event listener to prevent multiple clicks
+      event.target.removeEventListener('click', handleClick);
+    }
+  
+    // Add the click event listener to the "Decline" link
+    document.getElementById('decline-link').addEventListener('click', handleClick);
+  </script>
+  
+</ul>
+<div class="container-fluid border">
+  <form action="" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="row">
+        <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+          <div class="row">
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+              <label class="form-check-label text10 text-success" for="customer_id">Please tick the reason for declining the application:</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="credit-checkbox" name="credit-checkbox1" required>&nbsp;&nbsp;
+              <label class="form-check-label" class="form-control" for="credit-checkbox">Credit information</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="billing-checkbox" name="billing-checkbox1" required>&nbsp;&nbsp;
+              <label for="billing-checkbox">Billing information</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="billing-checkbox" name="billing-checkbox2" required>&nbsp;&nbsp;
+              <label for="billing-checkbox">Billing information</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="billing-checkbox" name="billing-checkbox3" required>&nbsp;&nbsp;
+              <label for="billing-checkbox">Billing information</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="billing-checkbox" name="billing-checkbox4" required>&nbsp;&nbsp;
+              <label for="billing-checkbox">Billing information</label>
+            </div>
+            <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+              <input class="form-check-input" type="checkbox" id="billing-checkbox" name="billing-checkbox5" required>&nbsp;&nbsp;
+              <label for="billing-checkbox">Billing information</label>
+            </div>
+            <br>
+            <br>
+            <br>
+            <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+              <p>Loan Status: <input type="text" class="form-control" id="loan-status" class="form-control" name="loan-status" value="Declined" style="width: 110px;" required></p>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+            <label class="form-check-label" for="decline-reason">ADD NOTES:</label>
+            <textarea id="decline-reason" class="form-control form-control-lg mb-3" rows="6" name="decline-reason" required></textarea>
+          </div>
+        </div>
+      </div>
+      <div class="text-center">
+        <button type="submit" class="btn btn-primary" id="decline-button">Decline</button>
+      </div>
+    </div>
+  </form>
+</div>
+
+{% if messages %}
+  {% for message in messages %}
+    <script>
+      alert("{{ message }}");
+      window.close();
+    </script>
+  {% endfor %}
+{% endif %}
+
+<script>
+  const finalAmountInput = document.getElementById("final-amount");
+  const emiSelect = document.getElementById("emi-select");
+  const totalAmountSpan = document.getElementById("total-amount");
+  const totalAmountInput = document.getElementById("total-amount-input");
+
+  function updateTotalAmount() {
+    const finalAmount = parseFloat(finalAmountInput.value);
+    const emi = parseFloat(emiSelect.value);
+    const totalAmount = (finalAmount * 1.18) / emi;
+
+    totalAmountSpan.textContent = totalAmount.toFixed(2);
+    totalAmountInput.value = totalAmount.toFixed(2);
+  }
+
+  finalAmountInput.addEventListener("input", updateTotalAmount);
+  emiSelect.addEventListener("change", updateTotalAmount);
+
+  updateTotalAmount();
+</script>
+{% endblock %}

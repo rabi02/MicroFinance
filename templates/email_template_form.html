@@ -1,0 +1,73 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+ <head>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  </head>
+  <div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Email Template</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="" method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="col-sm-12 col-md-12 col-sm-12 ">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                              <label class="form-label" for="mail_type">Mail Type:</label>
+                                    <select name="mail_type" class="form-control" id="mail_type" required>
+                                      <option value="Select Mail type" selected>Select Mail type</option>
+                                        <option value="Welcome kit">Welcome kit</option>
+                                        <option value="Loan Processed">Loan processed</option>
+                                        <option value="Loan approved">Loan approved</option>
+                                        <option value="Loan declined">Loan declined</option>
+                                        <option value="User message">User Message</option>
+                                    </select>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="trigger_point">Trigger point:</label>
+                                    <select name="trigger_point" class="form-control" id="trigger_point" required>
+                                      <option value="Select Trigger point" selected>Select Trigger point</option>
+                                        <option value="Registration">Registration</option>
+                                        <option value="Processing">Processing</option>
+                                        <option value="Approved">Approved</option>
+                                        <option value="Declined">Declined</option>
+                                        <option value="Email for user">Email for User</option>
+                                    </select>
+                                  </div>
+                                </div>
+                              </div>
+                              <br>
+                                <div id="notes" class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                    <p>Email Template</p>
+                                    <p><textarea id="email_template" class="form-control" name = "email_template" rows="10" cols="50" required></textarea></p>
+                                </div>
+                                <div class="col-sm-12 col-md-12 col-lg-12 d-flex justify-content-center">
+                                  <a href="/email_template_page" class="btn btn-primary custom-btn mr-3">Back</a>
+                                  <button id="submit" class="btn btn-primary custom-btn" value="Submit">Submit</button>
+                              </div> 
+                          </form>
+                      </div>
+                  </div>
+              </div>
+          </div>
+      </div>     
+             
+<style>
+  .custom-btn {
+      height: 30px;
+      line-height: 30px; /* Center the text vertically */
+      padding: 0 10px; /* Adjust the left and right padding as needed */
+      font-size: 14px; /* Adjust the font size as needed */
+  }
+</style>
+{% endblock %}

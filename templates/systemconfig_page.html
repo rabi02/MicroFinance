@@ -1,0 +1,24 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% load widget_tweaks %}
+{% block contents %}
+
+<div class="card">
+    <div class="col-4">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h5 class="mb-sm-0 font-size-18" style="margin-top: 20px;">System Config Pages:</h5>
+        </div>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <ul class="d-flex" style="gap: 15px; list-style-type: none; padding-left: 0;">
+                <li style="margin-right: 10px;"><a href="/manage_menu/"><i class="fas fa-cogs"></i> Manage Menu</a></li>
+                <li style="margin-right: 10px;"><a href="/manage_submenu/"><i class="fas fa-cogs"></i> Manage Submenu</a></li>
+                <li style="margin-right: 10px;"><a href="/manage_role_menu/"><i class="fas fa-cogs"></i> Manage Role Menu</a></li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+    
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+  .newpage-header {
+    padding: 5px;
+    font-weight: 800;
+  }
+
+  .table td,
+  .table th {
+    font-size: 14px;
+    padding: 8px 10px;
+    line-height: 1;
+  }
+</style>
+<div class="row">
+  <div class="col-12">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18">Sub-admin Permission Manager</h4>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+      <div class="table-responsive">
+          <table class="table align-middle table-nowrap table-check" id="pageload">
+              <thead class="table-dark">
+                  <tr>
+                  <th class="align-middle">Date & Time</th>
+                  <th class="align-middle">Name</th>
+                  <th class="align-middle">Email address</th>
+                  <th class="align-middle">Department</th>
+                  <th class="align-middle">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for subadmin_list in subadmin_lists %}
+                <tr>
+                  <td>{{ subadmin_list.datesignup }}</td>
+                  <td>{{ subadmin_list.Employee_name }}</td>
+                  <td>{{ subadmin_list.Email }}</td>
+                  <td>{{ subadmin_list.Department }}</td>
+                  <td>
+              <a alt="View" title="View" href="{% url 'subadminrights' subadmin_list.id %}">
+                <img src="/static/icons/icon-viewlink.svg" alt="View" style="width: 17px; height: 17px;">
+              </a>&nbsp;&nbsp;
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="{% static 'js/datatable/js/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/dataTables.bootstrap5.js' %}"></script>
+<script src="{% static 'js/datatable/js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/jszip.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/buttons.html5.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/buttons.colVis.min.js' %}"></script>
+<script src="{% static 'js/datatable/dataTables.responsive.min.js' %}"></script>
+<script src="{% static 'js/datatable/responsive.bootstrap5.min.js' %}"></script>
+<script src="{% static 'js/datatables.js' %}"></script>
+
+<script>
+  $(document).ready(function () {
+    $('#pageload').DataTable();
+  });
+</script>
+
+{% endblock %}

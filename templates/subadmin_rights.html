@@ -1,0 +1,254 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+        <div class="row">
+            <div class="col-12">
+                <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                    <h4 class="mb-sm-0 font-size-18">Sub-admin rights manager</h4>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-body">
+                    <form action="" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <table class="table table-striped table-hover table-bordered">
+                            <thead class="table-dark">
+                            <tr>
+                                <th style="width: 13.66%;">Date & Time</th>
+                                <th style="width: 12.66%;">Name</th>
+                                <th style="width: 12.66%;">Email address</th>
+                                <th style="width: 12.66%;">Department</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>{{ subadmin_list.datesignup }}</td>
+                                <td>{{ subadmin_list.Employee_name }}</td>
+                                <td>{{ subadmin_list.Email }}</td>
+                                <td>{{ subadmin_list.Department }}</td>
+                            </tr>
+                            </tbody>
+                        </table>  
+                        <br>                   
+                        <div class="form-inline">
+                            <div class="form-check-inline">
+                              <input type="checkbox" id="all_access" name="all_access" required>
+                              <label class="checkbox-labels" for="all_access">All access</label>
+                            </div>
+                            <div class="form-inline" style="text-align:right;margin-left: 327px;">
+                              <input type="checkbox" id="all_access_read" name="all_access_read" style="display: inline-block;">
+                              <label class="checkbox-label" for="all_access_read">Read</label>
+                              <input type="checkbox" id="all_access_write" name="all_access_write" style="display: inline-block;">
+                              <label class="checkbox-label" for="all_access_write">Write</label>
+                              <input type="checkbox" id="all_access_access" name="all_access_access" style="display: inline-block;">
+                              <label class="checkbox-label" for="all_access_access">Access</label>
+                            </div>
+                            </div>  
+                            <br>        
+                                <div class="form-inline">
+                                <div class="form-check-inline">
+                                    <input type="checkbox" id="access_loan_detail" name="access_loan_detail" required>
+                                    <label class="checkbox-labels" for="access_loan_detail">Access loan applicant detail</label>
+                                </div>
+                                    <div class="form-inline" style="text-align:right;margin-left: 200px;" >
+                                        <input type="checkbox" id="access_loan_detail_read" name="access_loan_detail_read" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_loan_detail_read">Read</label>
+                                        <input type="checkbox" id="access_loan_detail_write" name="access_loan_detail_write" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_loan_detail_write">Write</label>
+                                        <input type="checkbox" id="access_loan_detail_access" name="access_loan_detail_access" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_loan_detail_access">Access</label>
+                                    </div>
+                                </div>
+                                <br>
+                            <div class="form-inline">
+                                <div class="form-check-inline">
+                                    <input type="checkbox" id="change_business_logic" name="change_business_logic" required>
+                                    <label class="checkbox-labels" for="change_business_logic">Change business logic</label>
+                                </div>
+                                    <div class="form-inline" style="text-align:right;margin-left: 236px;">
+                                        <input type="checkbox" id="change_business_logic_read" name="change_business_logic_read" style="display: inline-block;">
+                                        <label class="checkbox-label" for="change_business_logic_read">Read</label>
+                                        <input type="checkbox" id="change_business_logic_write" name="change_business_logic_write" style="display: inline-block;">
+                                        <label class="checkbox-label" for="change_business_logic_write">Write</label>
+                                        <input type="checkbox" id="change_business_logic_access" name="change_business_logic_access" style="display: inline-block;">
+                                        <label class="checkbox-label" for="change_business_logic_access">Access</label>
+                                    </div>
+                                </div>
+                                <br>
+                            <div class="form-inline">
+                                <div class="form-check-inline">
+                                    <input type="checkbox" id="access_cibil" name="access_cibil" required>
+                                    <label class="checkbox-labels" for="access_cibil">Access CIBIL</label>
+                                </div>
+                                    <div class="form-inline" style="text-align:right;margin-left: 305px;">
+                                        <input type="checkbox" id="access_cibil_read" name="access_cibil_read" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_cibil_read">Read</label>
+                                        <input type="checkbox" id="access_cibil_write" name="access_cibil_write" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_cibil_write">Write</label>
+                                        <input type="checkbox" id="access_cibil_access" name="access_cibil_access" style="display: inline-block;">
+                                        <label class="checkbox-label" for="access_cibil_access">Access</label>
+                                    </div>
+                                </div>
+                                <br>
+                                <div class="form-inline">
+                                    <div class="form-check-inline">
+                                        <input type="checkbox" id="loan_status" name="loan_status" required>
+                                        <label class="checkbox-labels" for="loan_status">Loan processing status</label>
+                                    </div>
+                                    <div class="form-inline" style="text-align:right;margin-left: 233px;">
+                                        <input type="checkbox" id="loan_status_read" name="loan_status_read" style="display: inline-block;">
+                                        <label class="checkbox-label" for="loan_status_read">Read</label>
+                                        <input type="checkbox" id="loan_status_write" name="loan_status_write" style="display: inline-block;">
+                                        <label class="checkbox-label" for="loan_status_write">Write</label>
+                                        <input type="checkbox" id="loan_status_access" name="loan_status_access" style="display: inline-block;">
+                                        <label class="checkbox-label" for="loan_status_access">Access</label>
+                                    </div>
+                                </div> 
+                                <br>
+                                <br>                               
+                            <div class="col-sm-12 col-md-12 col-sm-12 ">
+                            <div class="text-center">
+                                <button class="btn btn-primary custom-btn" onclick="submitForm()">Submit</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+<style>
+    .form-check-inline input[type="checkbox"] {
+        margin-right: 10px;
+    }
+    
+    .checkbox-label {
+        margin-right: 15px;
+    }
+
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+    
+    .table td, .table th {
+      font-size: 14px;
+      padding: 8px 10px;
+      line-height: 1;
+    }
+    .newpage-header{
+          padding:5px;
+          font-weight:800;
+    }
+  </style>
+
+  <script>
+
+    const allAccessCheckbox = document.getElementById("all_access");
+    const allAccessReadCheckbox = document.getElementById("all_access_read");
+    const allAccessWriteCheckbox = document.getElementById("all_access_write");
+    const allAccessAccessCheckbox = document.getElementById("all_access_access");
+
+    const accessloanCheckbox = document.getElementById("access_loan_detail");
+    const accessloanReadCheckbox = document.getElementById("access_loan_detail_read");
+    const accessloanWriteCheckbox = document.getElementById("access_loan_detail_write");
+    const accessloanAccessCheckbox = document.getElementById("access_loan_detail_access");
+
+    const accessCibilCheckbox = document.getElementById("access_cibil");
+    const accessCibilReadCheckbox = document.getElementById("access_cibil_read");
+    const accessCibilWriteCheckbox = document.getElementById("access_cibil_write");
+    const accessCibilAccessCheckbox = document.getElementById("access_cibil_access");
+
+    const loanStatusCheckbox = document.getElementById("loan_status");
+    const loanStatusReadCheckbox = document.getElementById("loan_status_read");
+    const loanStatusWriteCheckbox = document.getElementById("loan_status_write");
+    const loanStatusAccessCheckbox = document.getElementById("loan_status_access");
+
+    const changeBusinessCheckbox = document.getElementById("change_business_logic");
+    const changeBusinessReadCheckbox = document.getElementById("change_business_logic_read");
+    const changeBusinessWriteCheckbox = document.getElementById("change_business_logic_write");
+    const changeBusinessAccessCheckbox = document.getElementById("change_business_logic_access");
+
+    allAccessCheckbox.addEventListener("change", function() {
+        if (this.checked) {
+        allAccessReadCheckbox.checked = true;
+        allAccessWriteCheckbox.checked = true;
+        allAccessAccessCheckbox.checked = true;
+        } else {
+        allAccessReadCheckbox.checked = false;
+        allAccessWriteCheckbox.checked = false;
+        allAccessAccessCheckbox.checked = false;
+        }
+    });
+
+    accessCibilCheckbox.addEventListener("change", function() {
+        if (this.checked) {
+        accessCibilReadCheckbox.checked = true;
+        accessCibilWriteCheckbox.checked = true;
+        accessCibilAccessCheckbox.checked = true;
+        } else {
+        accessCibilReadCheckbox.checked = false;
+        accessCibilWriteCheckbox.checked = false;
+        accessCibilAccessCheckbox.checked = false;
+        }
+    });
+
+    loanStatusCheckbox.addEventListener("change", function() {
+        if (this.checked) {
+        loanStatusReadCheckbox.checked = true;
+        loanStatusWriteCheckbox.checked = true;
+        loanStatusAccessCheckbox.checked = true;
+        } else {
+        loanStatusReadCheckbox.checked = false;
+        loanStatusWriteCheckbox.checked = false;
+        loanStatusAccessCheckbox.checked = false;
+        }
+    });
+
+    changeBusinessCheckbox.addEventListener("click", function() {
+        if (changeBusinessCheckbox.checked) {
+            changeBusinessReadCheckbox.checked = true;
+            changeBusinessWriteCheckbox.checked = true;
+            changeBusinessAccessCheckbox.checked = true;
+        } else {
+            changeBusinessReadCheckbox.checked = false;
+            changeBusinessWriteCheckbox.checked = false;
+            changeBusinessAccessCheckbox.checked = false;
+        }
+    });
+
+    accessloanCheckbox.addEventListener("click", function() {
+        if (accessloanCheckbox.checked) {
+            accessloanReadCheckbox.checked = true;
+            accessloanWriteCheckbox.checked = true;
+            accessloanAccessCheckbox.checked = true;
+        } else {
+            accessloanReadCheckbox.checked = false;
+            accessloanWriteCheckbox.checked = false;
+            accessloanAccessCheckbox.checked = false;
+        }
+    });
+
+    function submitForm() {
+        // Code to submit form data goes here
+      
+        // Show success message
+        alert("Permission updated successfully");
+      }
+
+  </script>
+
+ {% endblock %}
+
+
+
+
+
+
+
+
+

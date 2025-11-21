@@ -1,0 +1,79 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+<style>
+  .newpage-header {
+    padding: 5px;
+    font-weight: 800;
+  }
+
+  .table td,
+  .table th {
+    font-size: 14px;
+    padding: 8px 10px;
+    line-height: 1;
+  }
+</style>
+<div class="row">
+  <div class="col-4">
+    <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+      <h4 class="mb-sm-0 font-size-18" style="margin-top: 40px;">EMI payment status</h4>
+    </div>
+  </div>
+</div>
+<div class="card">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+        <label for="total_amount_to_pay">Loan amount:</label>
+        <input type="text" class="form-control" id="total_amount_to_pay" name="total_amount_to_pay"
+          value="{% for approval in approval1 %}{{ approval.total_amount_to_pay }}{% endfor %}" readonly>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+        <label for="emi_start_date">Start date:</label>
+        <input type="text" class="form-control" id="emi_start_date" name="emi_start_date"
+          value="{% for approval in approval1 %}{{ approval.emi_start_date }}{% endfor %}" readonly>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+        <label for="emi_end_date">End date:</label>
+        <input type="text" class="form-control" id="emi_end_date" name="emi_end_date"
+          value="{% for approval in approval1 %}{{ approval.emi_end_date }}{% endfor %}" readonly>
+      </div>
+      <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+        <label for="isnew_applicant">Customer type:</label>
+        <input type="text" class="form-control" id="isnew_applicant" name="isnew_applicant"
+          value="{% if credits.isnew_applicant %}New{% else %}Repeat{% endif %}" readonly>
+      </div>
+    </div>
+    <br>
+    <div class="table-responsive">
+      <table class="table align-middle table-nowrap table-check">
+        <thead class="table-dark">
+          <tr>
+            <th class="align-middle">Installment Date</th>
+            <th class="align-middle">Date of receipt</th>
+            <th class="align-middle">Monthly EMI Amount</th>
+            <th class="align-middle">Status</th>
+            <th class="align-middle">Mode</th>
+          </tr>
+        </thead>
+        <tbody id="mytable">
+          {% for approval in approval1 %}
+          <tr>
+            <td>{{ approval.emi_due_date }}</td>
+            <td>{{ approval.date_of_receipt }}</td>
+            <td>{{ approval.monthly_emi }}</td>
+            <td>{{ approval.status }}</td>
+            <td>{{ approval.mode }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <br></br>
+      No objection certificate (NOC): Not processed
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,116 @@
+{% extends 'base.html' %} {% block pageContent %}
+
+
+<div class="border border-dark d-flex align-items-center justify-content-center" style="height: 80px;">
+  <h1>Loan Status</h1>
+</div>
+<div style="text-align: center;">
+    <input  type="text" id='myinput' name="" placeholder="search for name">
+    <button class="btn" onclick="search();"><i class="fa fa-search"></i></button>
+</div >
+<div style="text-align:right;">
+    <select id="sortByApplicant">
+      <option value="">Sort by Status</option>
+      <option value="ascending">Ascending</option>
+      <option value="descending">Descending</option>
+    </select>
+      <button class="btn" onclick="sortTableByApplicant()"><i class="fa fa-sort"></i> Sort</button>
+      <div>
+<div style="border-bottom: 1px solid black; width: 100%; margin-top:50px;"></div>
+<table class="table table-bordered text-nowrap" id="example2">
+  <thead style="background-color:LightSeaGreen; color: white;">
+  
+      <tr>
+          <th style="width: 10.66%;">User ID</th>
+          <th style="width: 10.66%;">Date & Time</th>
+          <th style="width: 10.66%;">Name</th>
+          <th style="width: 10.66%;">Phone number</th>
+          <th style="width: 10.66%;">Email address</th>
+          <th style="width: 10.66%;">Status</th>
+          <th style="width: 10.66%;">Actions</th>
+      </tr>
+  </thead>
+  <tbody>
+    {% for subadmin in subadmin_list %}
+    <tr>
+      <td>{{ subadmin.user_id }}</td>
+      <td>{{ subadmin.datesignup }}</td>
+      <td>{{ subadmin.Name }}</td>
+      <td>{{ subadmin.Emp_mob }}</td>
+      <td>{{ subadmin.Email }}</td>
+      <td {% if subadmin.Status == 'approved' %}style="color: green; text-align: center;"{% elif subadmin.Status == 'declined' %}style=" color: red; text-align: center;"{% endif %}>
+        {% if subadmin.Status == 'approved' %} &#x25cf; {% elif subadmin.Status == 'declined' %} &#x25cf; {% endif %}
+      </td>
+      <td>
+      <a alt="Edit" title="Edit"><span style="font-size:20px" class="fa fa-edit" onclick="alert('This is in maintenance')"></span></a>&nbsp;&nbsp;
+      <a alt="Pause" title="Pause"><span style="font-size:20px" class="fa fa-pause" onclick="alert('Account is locked')"></span></a>&nbsp;&nbsp;
+      </td>
+    </td>
+    </tr>
+{% endfor %}
+  </tbody>
+</table>
+<div style="border-bottom: 1px solid black; width: 100%; margin-top:30px;"></div>
+<script>
+    function search() {
+      // Get the input field and value
+      var input = document.getElementById("myinput");
+      var filter = input.value.toUpperCase();
+    
+      // Get the table and rows
+      var table = document.getElementById("mytable");
+      var tr = table.getElementsByTagName("tr");
+    
+      // Loop through all rows and hide those that don't match the search query
+      for (var i = 0; i < tr.length; i++) {
+        var td = tr[i].getElementsByTagName("td")[2];
+        if (td) {
+          var txtValue = td.textContent || td.innerText;
+          if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+          } else {
+            tr[i].style.display = "none";
+          }
+        }
+      }
+    }
+</script>
+
+<script>
+    function sortTableByApplicant() {
+      var sortValue = document.getElementById("sortByApplicant").value;
+      var table, rows, switching, i, x, y, shouldSwitch;
+      table = document.getElementById("mytable");
+      switching = true;
+  
+      while (switching) {
+        switching = false;
+        rows = table.rows;
+        for (i = 1; i < (rows.length - 1); i++) {
+          shouldSwitch = false;
+          x = rows[i].getElementsByTagName("TD")[5].innerHTML;
+          y = rows[i + 1].getElementsByTagName("TD")[5].innerHTML;
+          if (sortValue === "ascending") {
+            if (x > y) {
+              shouldSwitch = true;
+              break;
+            }
+          } else if (sortValue === "descending") {
+            if (x < y) {
+              shouldSwitch = true;
+              break;
+            }
+          }
+        }
+        if (shouldSwitch) {
+          rows[i].parentNode.insertBefore(rows[i + 1], rows[i]);
+          switching = true;
+        }
+      }
+    }
+  </script>
+
+
+{% endblock pageContent %} 
+
+

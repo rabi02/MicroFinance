@@ -1,0 +1,96 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<div class="d-flex flex-column w-100 justify-content-center align-items-center">
+    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="card card-default rounded-0 shadow ">               
+            <div class="card-body">
+                <div class="container-fluid">
+                    <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                        Applicant Detail
+                       </div>
+                        <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="customer_id">Customer ID:</label>
+                                    <input type="text" class="form-control" name="customer_id" value="{{ context.personaldetails.customer_id }}" disabled>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="customer_name">Full Name:</label>
+                                    <input type="text" class="form-control" name="customer_name" value="{{ context.personaldetails.customer_name }}" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <br></br>
+                        <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                            Loan Amount and EMI Details
+                        </div>
+                        
+                        <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="final_approved_amount">Loan amount:</label>
+                                    <input type="text" class="form-control" name="final_approved_amount" value="{{ context.approval1.final_approved_amount }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="monthly_emi">Monthly EMI Amount:</label>
+                                    <input type="text" class="form-control" name="monthly_emi" value="{{ context.approval1.monthly_emi }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="monthly_emi">Status</label>
+                                    <input type="text" class="form-control" name="monthly_emi" value="{{ context.approval1.status }}" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <br></br>
+                        <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                            EMI Due date and Pending
+                        </div>
+                        <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="emi_due_date">EMI Due date</label>
+                                    <input type="text" class="form-control" name="emi_due_date" value="{{context.approval1.emi_due_date}}" disabled>
+                                </div>
+                                <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                    <label class="form-label" for="pending">Pending</label>
+                                        <input type="text" class="form-control" name="prnding" value="{{context.approval1.pending_status}}" disabled>
+                                </div>
+                                </div>
+                            </div>
+                        </div>
+                    <br></br>
+                 </div>
+
+
+<style>
+  .border-box {
+    border: 1px solid #aaa;
+    padding: 10px;
+  }
+  .submit-button {
+    margin-top: 20px;
+    padding: 10px 20px;
+    background-color: green;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+</style>
+<script>
+  function submitForm() {
+    window.open("/approval", "popup", "width=700,height=700");
+  }
+  </script>
+  {% endblock %}
+
+  
+
+
+
+
+

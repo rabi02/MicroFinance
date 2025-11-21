@@ -1,0 +1,53 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+  <h1>Subadmin Panel</h1>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Active</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for user in users %}
+        <tr>
+          <td>{{ user.id }}</td>
+          <td>{{ user.name }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.isactive }}</td>
+          <td>
+            {% if request.user.is_superuser or request.user.is_staff %}
+              <button onclick="pauseUser({{ user.id }})">
+                {% if user.isactive %}
+                  Pause
+                {% else %}
+                  Unpause
+                {% endif %}
+              </button>
+            {% endif %}
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <script>
+    function pauseUser(userId) {
+      fetch(`/pause/${userId}`)
+        .then(response => response.json())
+        .then(data => {
+          const button = document.querySelector(`button[data-user="${userId}"]`);
+          button.textContent = data.isactive ? 'Pause' : 'Unpause';
+          const row = button.closest('tr');
+          const activeCell = row.querySelector('td:nth-of-type(4)');
+          activeCell.textContent = data.isactive;
+        })
+        .catch(error => console.error(error));
+    }
+  </script>
+{% endblock %}

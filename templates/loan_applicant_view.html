@@ -1,0 +1,350 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<html>
+<head>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+</head>
+<body>
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Applicant details</h4>
+            <div class="page-title-right">
+          </div>
+     </div>
+     <br>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form action="" method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="d-flex justify-content-end">
+                              <div class="col-lg-2 col-md-2 col-sm-2 col-xs-2">
+                                <label class="form-label text-end" for="loan_status">Loan Status:</label>
+                                <input type="text" class="form-control" name="loan_status" value="{{ context.approval1.loan_status }}" disabled>
+                              </div>
+                            </div>
+                            <br>                                                   
+                            <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                              Personal detail
+                          </div>
+                            <br>
+                          </div>                          
+                          <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row" style="margin-bottom: -110px;">
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_id">Customer ID:</label>
+                                <input type="text" class="form-control" name="customer_id" value="{{ context.personaldetails.customer_id }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_name">Full Name:</label>
+                                <input type="text" class="form-control" name="customer_name" value="{{ context.personaldetails.customer_name }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_gender">Gender:</label>
+                                <input type="text" name="customer_gender" class="form-control" value="{{ context.personaldetails.customer_gender }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3 d-flex justify-content-end align-items-center">
+                                <img src="{{ context.personaldetails.customer_image.url }}" alt="Customer Image" style="width: 170px; height: 200px; border: 1px solid rgba(0,0,0,0.2); padding: 10px;" />
+                              </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 5px;">
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_maritalstatus">Marital Status:</label>
+                                <input type="text" name="customer_maritalstatus" class="form-control" value="{{ context.personaldetails.customer_maritalstatus }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_education">Education:</label>
+                                <input type="text" name="customer_education" class="form-control" value="{{ context.personaldetails.customer_education }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_panno">PAN No:</label>
+                                <input type="text" name="customer_panno" class="form-control" value="{{ context.personaldetails.customer_panno }}" disabled>
+                              </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 5px;">
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_city">City:</label>
+                                <input type="text" name="customer_city" class="form-control" value="{{ context.personaldetails.customer_city }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_state">State:</label>
+                                <input type="text" class="form-control" name="customer_state" value="{{ context.personaldetails.customer_state }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_dob">Date of Birth</label>
+                                <input class="form-control" type="text" name="customer_dob" value="{{ context.personaldetails.customer_dob }}" disabled>
+                              </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 5px;">
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_address">Residence address</label>
+                                <input class="form-control" type="text" name="customer_address" value="{{ context.personaldetails.customer_address }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_residentialtype">Residence Type</label>
+                                <input class="form-control" type="text" name="customer_residentialtype" value="{{ context.personaldetails.customer_residentialtype }}" disabled>
+                              </div>
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_phno">Phone number</label>
+                                <input class="form-control" type="text" name="customer_phno" value="{{ context.personaldetails.customer_phno }}" disabled>
+                              </div>
+                            </div>
+                              <div class="row" style="margin-bottom: 5px;">
+                              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label class="form-label" for="customer_email">Email address</label>
+                                <input class="form-control" type="text" name="customer_email" value="{{ context.personaldetails.customer_email }}" disabled>
+                              </div>
+                            </div>
+                          </div> 
+                          <br>                                                   
+                        <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                            Employment type and detail
+                        </div>
+                        <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="employment_type">Employment type:</label>
+                                    <input type="text" class="form-control" name="employment_type" value="{{ context.employmentdetail.employment_type }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="monthly_salary">Monthly take home salary:</label>
+                                    <input type="text" class="form-control" name="monthly_salary" value="{{ context.employmentdetail.monthly_salary }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_type">Company type:</label>
+                                     <input type="text" class="form-control" name="company_type" value="{{ context.employmentdetail.company_type }}" disabled>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 10px;">
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <label class="form-label" for="industry">Industry:</label>
+                                         <input type="text" class="form-control" name="industry" value="{{ context.employmentdetail.industry }}" disabled>
+                                    </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="desigination">Designation:</label>
+                                     <input type="text" class="form-control" name="desigination" value="{{ context.employmentdetail.desigination }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="customer_name">Company / Employers name:</label>
+                                     <input type="text" class="form-control" name="company_name" value="{{ context.employmentdetail.company_name }}" disabled>
+                                </div>
+                            </div>
+                                <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_address">Company / Employers address:</label>
+                                     <input type="text" class="form-control" name="company_address" value="{{ context.employmentdetail.company_address }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_landmark">Landmark:</label>
+                                     <input type="text" class="form-control" name="company_landmark" value="{{ context.employmentdetail.company_landmark }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_city">City:</label>
+                                     <input type="text" class="form-control" name="company_city" value="{{ context.employmentdetail.company_city }}" disabled>
+                                </div>
+                              </div>
+                                <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_state">State:</label>
+                                     <input type="text" class="form-control" name="company_state" value="{{ context.employmentdetail.company_state }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_pincode">Pin code:</label>
+                                     <input type="text" class="form-control" name="company_pincode" value="{{ context.employmentdetail.company_pincode }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_country">Country:</label>
+                                     <input type="text" class="form-control" name="company_country" value="{{ context.employmentdetail.company_country }}" disabled>
+                                </div>
+                            </div>
+                                <div class="row" style="margin-bottom: 5px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_tel">Tel(O):</label>
+                                     <input type="text" class="form-control" name="company_tel" value="{{ context.employmentdetail.company_tel }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="company_email">Email address:</label>
+                                     <input type="text" class="form-control" name="company_email" value="{{ context.employmentdetail.company_email }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="coapplicant_income">Co-Applicant Income:</label>
+                                     <input type="text" class="form-control"name="coapplicant_income" value="{{ context.employmentdetail.coapplicant_income }}" disabled>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 5px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="cibil_score">Cibil Score:</label>
+                                     <input type="text" class="form-control" name="cibil_score" value="{{ context.employmentdetail.cibil_score }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="preferred_email">Preferred mailing address:</label>
+                                     <input type="text" class="form-control" name="preferred_email" value="{{ context.employmentdetail.preferred_email }}" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <br>
+                      <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                        Desired loan / Bank detail 
+                      </div>
+                      <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row">
+                                <div class="col-lg-8 col-md-8 col-sm-8 col-xs-8">
+                                    <div class="row" style="margin-bottom: 10px;">
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <label class="form-label" for="loan_type">Purpose of loan:</label>
+                                            <input type="text" class="form-control" name="loan_type" value="{{ context.bankdetail.loan_type }}" disabled>
+                                        </div>
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <label class="form-label" for="loan_amt">Loan amount:</label>
+                                             <input type="text" class="form-control" name="loan_amt" value="{{ context.bankdetail.loan_amt }}" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="row" style="margin-bottom: 10px;">
+                                        <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                            <label class="form-label" for="loan_tenure">Loan tenure:</label>
+                                            <input type="text" class="form-control" name="loan_tenure" value="{{ context.bankdetail.loan_tenure }}" disabled>
+                                        </div>                                     
+                                         <div class="col-lg-6 col-md-6 col-sm-6 col-xs-6">
+                                             <label class="form-label" for="bank_name">Bank name:</label>
+                                             <input type="text" class="form-control" name="bank_name" value="{{ context.bankdetail.bank_name }}" disabled>
+                                        </div>
+                                    </div>
+                               </div>
+                               <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4 border-box">
+                                 <div class="row">
+                                   <div class="col-sm-12">
+                                     <label class="form-label" for="bank_name">Final Approved Amount:</label>
+                                     {{ context.approval1.final_approved_amount }}
+                                     <hr></hr>
+                                  </div>
+
+                                  <div class="col-sm-12">
+                                     <label class="form-label" for="bank_name">EMI:</label>
+                                     {{ context.approval1.emi }}<hr></hr>
+                                  </div>
+                                  <div class="col-sm-12">
+                                     <label class="form-label" for="bank_name">Total amount To Pay:</label>
+                                     {{ context.approval1.total_amount_to_pay }}
+                                  </div>
+                                </div>
+                             </div>
+                            </div>
+                        </div>
+                        <br>
+                        <div class="btn btn-light col-12" style="font-size: 20px; font-family: Calibri, sans-serif; height: 30px; display: flex; align-items: center; justify-content: space-between; padding-right: 10px; text-align: center; border: 1px solid silver;">
+                          Existing loan details
+                      </div>
+                      <br>
+                        <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_bankname">Bank / Co.Name:</label>
+                                    <input type="text" class="form-control" name="existingloan_bankname" value="{{ context.existingloan.existingloan_bankname }}" disabled>
+                                </div>
+                                
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_type">Loan Type:</label>
+                                     <input type="text" class="form-control" name="existingloan_type" value="{{ context.existingloan.existingloan_type }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_amount">Amount:</label>
+                                     <input type="text" class="form-control" name="existingloan_amount" value="{{ context.existingloan.existingloan_amount }}" disabled>
+                                </div>
+                            </div>
+                                <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_emi">EMI:</label>
+                                     <input type="text" class="form-control" name="existingloan_emi" value="{{ context.existingloan.existingloan_emi }}" disabled>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_startdate">Start date:</label>
+                                     <input type="text" class="form-control" name="existingloan_startdate" value="{{ context.existingloan.existingloan_startdate }}" disabled>
+                                </div>
+                               
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="existingloan_accountnumber">Loan account number:</label>
+                                     <input type="text" class="form-control" name="existingloan_accountnumber" value="{{ context.existingloan.existingloan_accountnumber }}" disabled>
+                                </div>
+                            </div>
+                            <br>
+                            <div class="row" style="margin-bottom: 20px;">
+                                <div class="col-sm-6" >
+                                    <div class="border-box" style="padding: 10px; margin: 5px; display: flex; flex-direction: column;">
+                                      <h6 class="text-primary" style="margin-left: 60px;">Rating</h6>
+                                      <div style="display: flex; flex-direction: row;">
+                                        <label class="form-label" for="cibil_score" style="flex: 1;">Credit score rating</label>
+                                        <input type="text" class="form-control" name="cibil_score" id="cibil_score" value="{{ context.employmentdetail.cibil_score }}" style="margin-top: 10px; display: block;  width: 44%;" disabled>
+                                      </div>
+                                      <div style="display: flex; flex-direction: row;">
+                                        <label class="form-label" for="predictionai_mlscore" style="flex: 1;">Prediction rating</label>
+                                        <input  type="text" class="form-control" name="predictionai_mlscore" value="{{ context.predictionai.predictionai_mlscore}}" style="margin-top: 10px; display: block;  width: 44%;" disabled>
+                                      </div>
+                                      <div style="display: flex; flex-direction: row;">
+                                        <label class="form-label" for="predictionai_label" style="flex: 1;">Risk Status</label>
+                                        <input type="text" class="form-control" name="predictionai_label" value="{{ context.predictionai.predictionai_label}}" style="margin-top: 10px; display: block;  width: 44%;" disabled>
+                                      </div>
+                                    </div>
+                                  </div>                                  
+                                 <div class="col-sm-12 col-md-12 col-sm-12 ">
+                                    <div class="text-center">
+                                 <!-- <button id="download-btn">Download Application</button> -->
+                            </div>
+                        </div> 
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div> 
+</div>      
+<style>
+    .border-box {
+      border: 1px solid #aaa;
+      padding: 10px;
+    }
+    .download-button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background-color: green;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+  </style>
+  
+<script>
+    $(document).ready(function() {
+        $('#download-btn').click(function() {
+            // Send a request to the server to generate the PDF
+            $.ajax({
+                url: '/generate_pdf',
+                type: 'POST',
+                success: function() {
+                    // Redirect to the PDF file
+                    window.location.href = '/download_pdf';
+                },
+                error: function() {
+                    alert('Failed to generate PDF.');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>
+
+  {% endblock %}
+
+  
+
+
+
+
+

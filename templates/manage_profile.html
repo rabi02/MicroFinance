@@ -1,0 +1,167 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<style>
+    main {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+    }
+</style>
+
+<div class="row justify-content-center">
+    <div class="col-lg-10 col-md-10 col-sm-12 col-xs-12">
+        <div class="card card-default rounded-0 shadow">
+            <div class="card-header">
+                <h4 class="card-title"><b>Update Profile Details</b></h4>
+            </div>
+            <div class="card-body">
+                <div id="error-container"></div>
+                <div class="container-fluid">
+                    <form id="update-user" method="POST" action="{% url 'update-profile' %}" enctype="multipart/form-data" onsubmit="return validateForm()">
+                        {% csrf_token %}
+                        <div class="mdc-layout-grid">
+                            <div class="mdc-layout-grid__inner" style="display: grid; grid-template-columns: repeat(2, 1fr); grid-gap: 16px;">
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="first_name" class="control-label">First Name</label>
+                                    <input type="text" class="form-control" name="first_name" id="first_name" value="{% if form.data.first_name %}{{ form.data.first_name }}{% else %}{{ user.first_name }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="last_name" class="control-label">Last Name</label>
+                                    <input type="text" class="form-control" name="last_name" id="last_name" value="{% if form.data.last_name %}{{ form.data.last_name }}{% else %}{{ user.last_name }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="username" class="control-label">Username</label>
+                                    <input type="text" class="form-control" name="username" id="username" value="{% if form.data.username %}{{ form.data.username }}{% else %}{{ user.username }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="email" class="control-label">Email</label>
+                                    <input type="email" class="form-control" name="email" id="email" value="{% if form.data.email %}{{ form.data.email }}{% else %}{{ user.email }}{% endif %}" required="required">
+                                </div>
+                                {% comment %} <div class="form-group mb-3 grid-item">
+                                    <label for="Department" class="control-label">Department</label>
+                                    <input type="text" class="form-control" name="Department" id="Department" value="{% if form.data.Department %}{{ form.data.Department }}{% else %}{{ user.Department }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="Designation" class="control-label">Designation</label>
+                                    <input type="text" class="form-control" name="Designation" id="Designation" value="{% if form.data.Designation %}{{ form.data.Designation }}{% else %}{{ user.Designation }}{% endif %}" required="required">
+                                </div> {% endcomment %}
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="Phone_number" class="control-label">Phone Number</label>
+                                    <input type="text" class="form-control" name="Phone_number" id="Phone_number" value="{% if form.data.Phone_number %}{{ form.data.Phone_number }}{% else %}{{ user.Phone_number }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="Emergency_contact" class="control-label">Emergency Contact</label>
+                                    <input type="text" class="form-control" name="Emergency_contact" id="Emergency_contact" value="{% if form.data.Emergency_contact %}{{ form.data.Emergency_contact }}{% else %}{{ user.Emergency_contact }}{% endif %}" required="required">
+                                </div>
+                                <div class="form-group mb-3 grid-item">
+                                    <label for="current_password" class="control-label">Enter Password</label>
+                                    <input type="password" class="form-control" name="current_password" id="current_password" required="required">
+                                </div>
+                                <div class="form-group mb-3">
+                                    <label for="profile_picture">Upload Image</label>
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="profile_picture" name="profile_picture">
+                                        <label class="custom-file-label" for="profile_picture">Choose file</label>
+                                    </div>
+                                    <img id="preview_image" src="#" alt="Preview Image" style="display: none; " width="150" height="200">
+                                </div>
+                            </div>
+                            <br>
+                            <div class="form-group mb-3">
+                                <div class="d-flex w-100 justify-content-center">
+                                    <a href="{% url 'profile' %}" class="btn btn-sm btn-primary mr-2">Cancel</a>
+                                    <span style="width: 10px;"></span>
+                                    <button class="btn btn-sm btn-primary mr-2">
+                                        Update
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>                         
+        </div>
+    </div>
+</div>
+<script>
+    function validateForm() {
+        var firstName = document.getElementById("first_name").value;
+        var lastName = document.getElementById("last_name").value;
+        
+        var email = document.getElementById("email").value;
+        var department = document.getElementById("Department").value;
+        var designation = document.getElementById("Designation").value;
+        var phoneNumber = document.getElementById("Phone_number").value;
+        var emergencyContact = document.getElementById("Emergency_contact").value;
+
+        var errorContainer = document.getElementById("error-container");
+        errorContainer.innerHTML = "";
+
+        var errors = [];
+
+        // Validation patterns
+        var nameRegex = /^[a-zA-Z\s]+$/;
+        var emailRegex = /^[a-zA-Z0-9_.+-]+@[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+$/;
+        var phoneNumberRegex = /^\d{10}$/;
+
+        // First Name validation
+        if (!nameRegex.test(firstName)) {
+            errors.push("First Name: Only letters and spaces are allowed");
+        }
+
+        // Last Name validation
+        if (!nameRegex.test(lastName)) {
+            errors.push("Last Name: Only letters and spaces are allowed");
+        }
+
+        
+
+        // Email validation
+        if (!emailRegex.test(email)) {
+            errors.push("Email: Only valid email format is allowed");
+        }
+
+        // Department validation
+        if (!nameRegex.test(department)) {
+            errors.push("Department: Only letters and spaces are allowed");
+        }
+
+        // Designation validation
+        if (!nameRegex.test(designation)) {
+            errors.push("Designation: Only letters and spaces are allowed");
+        }
+
+        // Phone Number validation
+        if (!phoneNumberRegex.test(phoneNumber)) {
+            errors.push("Phone Number: Only 10-digit numbers are allowed");
+        }
+
+        // Emergency Contact validation
+        if (!phoneNumberRegex.test(emergencyContact)) {
+            errors.push("Emergency Contact: Only 10-digit numbers are allowed");
+        }
+
+        // Display errors
+        if (errors.length > 0) {
+            var errorHTML = '<div class="alert alert-danger my-2"><ul>';
+            for (var i = 0; i < errors.length; i++) {
+                errorHTML += '<li>' + errors[i] + '</li>';
+            }
+            errorHTML += '</ul></div>';
+
+            errorContainer.innerHTML = errorHTML;
+            
+            // Scroll to error container
+            errorContainer.scrollIntoView({ behavior: 'smooth' });
+            
+            return false;
+        }
+
+        return true;
+    }
+</script>
+{% endblock %}

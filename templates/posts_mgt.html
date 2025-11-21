@@ -1,0 +1,179 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+
+<div class="row">
+    <div class="col-12">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0 font-size-18">Document management system</h4>
+            <div class="tools">
+                <button type="button" class="btn bg-dark custom-btn" style="border: 1px solid white; margin-bottom: 3px; color: white;" onclick="newWin()"><i class=""></i> Upload Document</button>
+            </div>            
+        </div>
+    </div>
+</div>        
+ <div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table align-middle table-nowrap table-check" id="pageload">
+                <thead class="table-dark">
+                        <tr>
+                            <th class="align-middle">Name</th>
+                            <th class="align-middle">Type</th>
+                            <th class="align-middle">Department</th>
+                            <th class="align-middle">Last Modified</th>
+                            <th class="align-middle">Access</th>                           
+                            <th class="align-middle">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for post in posts %}
+                        <tr>
+                            <td>{{ post.title }}</td>
+                            <td><p class="m-0 text-truncate">{{ post.type }}</p></td>
+                            <td><p class="m-0 text-truncate">{{ post.description }}</p></td>
+                            <td>{{ post.date_created|date:"Y-m-d h:i A" }}</td>
+                            <td><p class="m-0 text-truncate">{{ post.access }}</p></td>             
+                            <td>
+                                <a title="Download" href="{{ post.file_path.url }}" download="{{ 'post.file_path' }}"><i style="font-size:17px" class="fa fa-download"></i>
+                                </button>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    function newWin(){
+      
+        let newWindow = open('/manage_post','popUpWindow','height=500,width=450,left=200,left=400,top=100,resizable=yes,scrollbars=yes,toolbar=yes,menubar=no,location=no,directories=no, status=yes');
+       
+   }
+    $(function() {
+        
+        
+        $('.share-data').click(function() {
+            var id = $(this).attr('data-id');
+            // code to share the post with the given id
+        });
+
+        $('#post-list').DataTable({
+            columnDefs: [{
+                orderable: false,
+                targets: 4
+            }],
+            initComplete: function(settings, json) {
+                $('table td, table th').addClass('px-2 py-1')
+            },
+            drawCallback: function(settings) {
+                $('table td, table th').addClass('px-2 py-1')
+            }
+        })
+    })
+
+    function delete_post($id) {
+        start_loader();
+        var _this = $(this)
+        $('.err-msg').remove();
+        var el = $('<div>')
+        el.addClass("alert alert-danger err-msg")
+        el.hide()
+        $.ajax({
+            url: '{% url "delete-post" %}',
+            headers: {
+                'X-CSRFToken': "{{csrf_token}}"
+            },
+            method: 'POST',
+            data: {
+                id: $id
+            },
+            dataType: 'json',
+            error: err => {
+                console.log(err)
+                el.text('An error occurred.')
+                el.show('slow')
+                end_loader()
+            },
+            success: function(resp) {
+                if (resp.status == 'success') {
+                    location.reload()
+                } else if (!!resp.msg) {
+                    el.text('An error occurred.')
+                    el.show('slow')
+                } else {
+                    el.text('An error occurred.')
+                    el.show('slow')
+                }
+                end_loader()
+            }
+        })
+    }
+</script>
+
+
+<style>
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+
+    .table td, .table th {
+        font-size: 14px;
+        padding: 8px 10px;
+        line-height: 1;
+        }
+</style>
+
+               
+<style>
+    input[type="file"] {
+      display: none;
+    }
+    
+    #file-label {
+      display: inline-block;
+      padding: 6px 4px;
+      font-size: 10px;
+      font-weight: bold;
+      color: #fff;
+      background-color: white;
+      border: 1px solid #2e6da4;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    #file-label:hover {
+      background-color: #286090;
+      border-color: #204d74;
+    }
+    
+    #file-label img {
+      vertical-align: left;
+      margin-right: 4px;
+      
+    }
+  </style>
+  
+
+<script>
+    $(document).ready(function () {
+    $('#pageload').DataTable();
+    });
+    </script>
+    <script src="{% static 'js/datatable/js/jquery.dataTables.min.js' %}"></script>
+    <script src="{% static 'js/datatable/js/dataTables.bootstrap5.js' %}"></script>
+    <script src="{% static 'js/datatable/js/dataTables.buttons.min.js' %}"></script>
+    <script src="{% static 'js/datatable/js/jszip.min.js' %}"></script>
+    <script src="{% static 'js/datatable/js/buttons.html5.min.js' %}"></script>
+    <script src="{% static 'js/datatable/js/buttons.colVis.min.js' %}"></script>
+    <script src="{% static 'js/datatable/dataTables.responsive.min.js' %}"></script>
+    <script src="{% static 'js/datatable/responsive.bootstrap5.min.js' %}"></script>
+    <script src="{% static 'js/datatables.js' %}"></script>
+    {% endblock %}
+  

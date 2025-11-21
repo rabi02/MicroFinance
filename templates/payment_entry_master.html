@@ -1,0 +1,183 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Payment entry master</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+ <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                <form method="POST" action="{% url 'payment_entry_master' %}">
+                    {% csrf_token %}
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="row">
+                            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                <label for="customer_panno">Type Customer Pan Number:</label>
+                                <input type="tel" class="form-control" id="customer_panno" name="customer_panno" oninput="validatePan()">
+                             <span id="pan-error"></span>
+                            </div>
+                        </div>
+                        <br>
+                        <hr style="border-top: thick single #silver;">
+                        <div class="row">                              
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_id">Customer ID:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_id" name="customer_id" value="{{ customer_id }}" readonly>
+                            </div>                                                        
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_name">Customer Name:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_name" name="customer_name" value="{{ customer_name }}" readonly>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_email">Customer Email:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_email" name="customer_email" value="{{ customer_email }}" readonly>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_address">Customer Address:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_address" name="customer_address" value="{{ customer_address }}" readonly>
+                            </div>
+                        </div>
+                        <br>
+                        <hr style="border-top: thick single #silver;">
+                        <div class="row">
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_loan_id">Loan ID:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_loan_id" name="customer_loan_id" value="{{ customer_loan_id }}" readonly>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="customer_id">customer_phno:</label>
+                                <input type="text" class="form-control readonly-input" id="customer_phno" name="customer_phno" value="{{ customer_phno }}" readonly>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="emi">Tenure:</label>
+                                <input type="text" class="form-control readonly-input" id="emi" name="emi" value="{{ emi }}" readonly>
+                            </div>
+                            <div class="col-lg-3 col-md-3 col-sm-3 col-xs-3">
+                                <label for="emi_paid_count">EMI Paid:</label>
+                                <input type="text" class="form-control readonly-input" id="emi_paid_count" name="emi_paid_count" value="{{ emi_paid_count }}" readonly>
+                            </div>
+                        </div>    
+                        <br>            
+                        <hr style="border-top: thick single #silver;"> 
+                        <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="date_of_receipt">Payment date:</label>
+                                    <input type="text" class="form-control readonly-input" id="date_of_receipt" name="date_of_receipt" value="{{ date_of_receipt }}" readonly>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="emi_due_date">Actual payment date:</label>
+                                    <input type="text" class="form-control readonly-input" id="emi_due_date" name="emi_due_date" value="{{ emi_due_date }}" readonly>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="monthly_emi">Monthly EMI Amount(INR):</label>
+                                    <input type="text" class="form-control readonly-input" id="monthly_emi" name="monthly_emi" value="{{ monthly_emi }}" readonly>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom: 10px;">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="source">Source:</label>
+                                    <input type="text" class="form-control readonly-input" id="source" name="source" value="{{ source }}" readonly>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="cheque_no">Cheque no:</label>
+                                    <input type="text" class="form-control readonly-input" id="cheque_no" name="cheque_no" value="{{ cheque_no }}" readonly>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label for="remittance_bank">Remittance Bank:</label>
+                                    <input type="text" class="form-control readonly-input" id="remittance_bank" name="remittance_bank" value="{{ remittance_bank }}" readonly>
+                                </div>
+                            </div>
+                        </div>
+                        <br></br>
+                            <div class="col-sm-12 col-md-12 col-sm-12 ">
+                                {% if customer_id  %}
+                                <div class="text-center"></div>
+                            
+                            {% else %}
+                                <div class="text-center">
+                                    <button id="submit-button" class="btn btn-primary custom-btn">Get Customer Info</button> 
+                                </div>
+                            </div>
+                            {% endif %}
+                         </form>
+                    </div>
+                </div>
+            </div>
+        </div>          
+             <style>
+                .custom-btn {
+                    height: 30px;
+                    line-height: 30px; /* Center the text vertically */
+                    padding: 0 10px; /* Adjust the left and right padding as needed */
+                    font-size: 14px; /* Adjust the font size as needed */
+                }  
+                .readonly-input {
+                    background-color: #f2f2f2 !important;
+                    color: #333 !important;
+                    cursor: not-allowed;
+                }            
+            </style> 
+        <script>
+            const form = document.querySelector('form');
+            const customerID = document.getElementById('customer_id');
+            const customerName = document.getElementById('customer_name');
+            const customerEmail = document.getElementById('customer_email');
+            const customerAddress = document.getElementById('customer_address');
+            const customerLoanid = document.getElementById('customer_loan_id');
+            const customer_phno = document.getElementById('customer_phno')
+            const customerEmi = document.getElementById('emi');
+            const customerEmipaid = document.getElementById('emi_paid_count');
+            const customerDatereceipt = document.getElementById('date_of_receipt');
+            const customerEmiduedate = document.getElementById('emi_due_date');
+            const customerMonthlyemi = document.getElementById('monthly_emi');
+            const customerSource = document.getElementById('source');
+            const customerChequeno = document.getElementById('cheque_no');
+            const customerBank = document.getElementById('remittance_bank');
+
+            form.addEventListener('submit', async (event) => {
+                event.preventDefault();
+                const formData = new FormData(form);
+                const response = await fetch(form.action, {
+                    method: 'POST',
+                    body: formData,
+                });
+                const data = await response.json();
+                if (data.error) {
+                    alert(data.error);
+                } else {
+                    customerID.value = data.customer_id;
+                    customerName.value = data.customer_name;
+                    customerEmail.value = data.customer_email;
+                    customerAddress.value = data.customer_address;
+                    customerLoanid.value = data.customer_loan_id;
+                    customer_phno.value = data.customer_phno;
+                    customerEmi.value = data.emi;
+                    customerEmipaid.value = data.emi_paid_count;
+                    customerDatereceipt.value = data.date_of_receipt;
+                    customerEmiduedate.value = data.emi_due_date;
+                    customerMonthlyemi.value = data.monthly_emi;
+                    customerSource.value = data.source;
+                    customerChequeno.value = data.cheque_no;
+                    customerBank.value = data.remittance_bank;
+
+                }
+            });
+        </script>
+        <style>
+            #phone-error {
+                color: red;
+            }
+
+        </style>
+         
+    
+{% endblock %}
+

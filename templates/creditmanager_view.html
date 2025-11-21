@@ -1,0 +1,142 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="{% static 'path/to/your/css/file.css' %}">
+</head>
+<div class="row">
+    <div class="col-4">
+        <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+            <h4 class="mb-sm-0 font-size-18">Credit manager - View application</h4>
+        </div>
+    </div>
+    {% if messages %}
+    <div class="success-message green-text">
+      {% for message in messages %}
+        <p>{{ message }}</p>
+      {% endfor %}
+    </div>
+  {% endif %}
+  <style>
+    .green-text {
+    color: green;
+  }
+  </style>
+    
+  </div>
+  <div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+          <table class="table align-middle table-nowrap table-check" id="pageload">
+            <thead class="table-dark">
+                <tr>
+                    <th class="align-middle">Date & Time</th>
+                    <th class="align-middle">Customer Name</th>
+                    <th class="align-middle">Customer Pan No.</th>
+                    <th class="align-middle">CIBIL Score</th>
+                    <th class="align-middle">Prediction</th>
+                    <th class="align-middle">Applicant</th>
+                    <th class="align-middle">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="mytable">
+                {% for credit in credits %}
+                <tr>
+                    <td>{{ credit.datesignup }}</td>
+                    <td>{{ credit.customer_name }}</td>
+                    <td>{{ credit.customer_panno }}</td>
+                    <td>{{ credit.cibil_score }}</td>
+                    <td>{{ credit.predictionai_mlscore }}</td>
+                    {% if credit.isnew_applicant %}
+                    <td>New</td>
+                    {% else %}
+                    <td>Repeat</td>
+                    {% endif %}
+                    <td>
+                        <a alt="View" title="View" href="/credit/{{ credit.customer_id }}">
+                            <img src="/static/icons/icon-viewlink.svg" alt="View" style="width: 15px; height: 15px;">
+                        </a>&nbsp;&nbsp;
+                        <a alt="Email Send" title="Email Send" href="/creditmanager_view_email/{{ credit.customer_id }}">
+                            <span style="font-size:15px" class="fa">&#xf0e0;</span>
+                        </a>&nbsp;&nbsp;
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>        
+  </div>
+
+ 
+
+
+
+<style>
+  input[type="file"] {
+    display: none;
+  }
+  
+  #file-label {
+    display: inline-block;
+    padding: 6px 4px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #fff;
+    background-color: white;
+    border: 1px solid #2e6da4;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  
+  #file-label:hover {
+    background-color: #286090;
+    border-color: #204d74;
+  }
+  
+  #file-label img {
+    vertical-align: left;
+    margin-right: 4px;
+    
+  }
+</style>
+<style>
+.search-btn {
+height: 29px;
+width: 29px;
+border-color:blue;
+
+}
+
+/* Darker background on mouse-over */
+.btn:hover {
+background-color: rgb(12, 66, 228);
+}
+.newpage-header{
+padding:5px;
+font-weight:800;
+}
+.table td, .table th {
+font-size: 14px;
+padding: 8px 10px;
+line-height: 1;
+}
+</style> 
+
+
+<script>
+  $(document).ready(function () {
+    $('#pageload').DataTable();
+});
+</script>
+<script src="{% static 'js/datatable/js/jquery.dataTables.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/dataTables.bootstrap5.js' %}"></script>
+<script src="{% static 'js/datatable/js/dataTables.buttons.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/jszip.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/buttons.html5.min.js' %}"></script>
+<script src="{% static 'js/datatable/js/buttons.colVis.min.js' %}"></script>
+<script src="{% static 'js/datatable/dataTables.responsive.min.js' %}"></script>
+<script src="{% static 'js/datatable/responsive.bootstrap5.min.js' %}"></script>
+<script src="{% static 'js/datatables.js' %}"></script>
+  {% endblock %}
+
+  

@@ -1,0 +1,198 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+{% load widget_tweaks %}
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Edit employee</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    <form method="POST" id="employee-form">
+                        {% csrf_token %}
+                        <div class="row">
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label for="id_Employee_name" class="col-form-label">Employee Name</label>
+                                    <input type="text" class="form-control" name="Employee_name" id="id_Employee_name" value="{{ usermanager.Employee_name }}" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label for="id_Email" class="col-form-label">Email</label>
+                                    <input type="email" class="form-control" name="Email" id="id_Email" value="{{ usermanager.Email }}" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label for="id_Phone_number" class="col-form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="Phone_number" id="id_Phone_number" value="{{ usermanager.Phone_number }}" required>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label for="id_Department" class="col-form-label">Department</label>
+                                    <select class="form-control" name="Department" id="id_Department" required>
+                                        <option value="">--select--</option>
+                                        {% for department in departments %}
+                                            <option value="{{ department.id }}" {% if department.Department == usermanager.Department %}selected{% endif %}>{{ department.Department }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-sm-4">
+                                <div class="form-group">
+                                    <label for="id_Designation" class="col-form-label">Designation</label>
+                                    <select class="form-control" name="Designation" id="id_Designation" required>
+                                        <option value="">--select--</option>
+                                        {% for designation in designations %}
+                                            <option value="{{ designation.id }}" {% if designation.Designation == usermanager.Designation %}selected{% endif %}>{{ designation.Designation }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+                            </div>                                                                                                                                                                                                                       
+                        <br>
+                        <div class="form-group col-sm-12">
+                            <div class="text-center">
+                                <button type="button" class="btn btn-primary custom-btn" onclick="saveEmployee()">Save</button>
+                            </div>
+                        </div>
+                    </form>                                                                               
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    function saveEmployee() {
+        var form = document.getElementById("employee-form");
+
+        var nameField = document.getElementById("id_Employee_name");
+        var emailField = document.getElementById("id_Email");
+        var phoneField = document.getElementById("id_Phone_number");
+        var departmentField = document.getElementById("id_Department");
+        var designationField = document.getElementById("id_Designation");
+
+        // Perform validation for each field
+        if (nameField.value.trim() === "") {
+            alert("Please enter the employee name.");
+            return;
+        } else if (!/^[A-Za-z\s]+$/.test(nameField.value.trim())) {
+            alert("Please enter a valid employee name (letters and spaces only).");
+            return;
+        }
+
+        if (emailField.value.trim() === "") {
+            alert("Please enter the email address.");
+            return;
+        } else if (!validateEmail(emailField.value.trim())) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        if (phoneField.value.trim() === "") {
+            alert("Please enter the phone number.");
+            return;
+        } else if (!/^[0-9]{10}$/.test(phoneField.value.trim())) {
+            alert("Phone number should be a 10-digit number.");
+            return;
+        }
+
+        if (departmentField.value.trim() === "") {
+            alert("Please select a department.");
+            return;
+        }
+
+        if (designationField.value.trim() === "") {
+            alert("Please select a designation.");
+            return;
+        }
+
+        // Submit the form using AJAX
+        var formData = new FormData(form);
+
+        var xhr = new XMLHttpRequest();
+        xhr.open("POST", form.action);
+        xhr.setRequestHeader("X-CSRFToken", getCookie("csrftoken"));
+        xhr.onreadystatechange = function() {
+            if (xhr.readyState === XMLHttpRequest.DONE) {
+                if (xhr.status === 200) {
+                    // Success! Redirect or perform any other actions
+                    alert("Employee details updated successfully.");
+                    window.location.href = "{% url 'Usermanager' %}";
+                } else {
+                    // Error occurred
+                    alert("An error occurred while updating the employee details. Please try again later.");
+                }
+            }
+        };
+        xhr.send(formData);
+    }
+
+    // Email validation helper function
+    function validateEmail(email) {
+        var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
+
+    // Phone number validation helper function
+    function validatePhoneNumber(phoneNumber) {
+        var re = /^\+91\d{10}$/;
+        return re.test(phoneNumber);
+    }
+
+    // Function to get the CSRF token
+    function getCookie(name) {
+        var cookieValue = null;
+        if (document.cookie && document.cookie !== "") {
+            var cookies = document.cookie.split(";");
+            for (var i = 0; i < cookies.length; i++) {
+                var cookie = cookies[i].trim();
+                if (cookie.substring(0, name.length + 1) === name + "=") {
+                    cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                    break;
+                }
+            }
+        }
+        return cookieValue;
+    }
+</script>
+
+<style>
+    .newpage-header {
+        padding: 5px;
+        font-weight: 600;
+    }
+
+    select.form-control {
+        width: 100%;
+        padding: .375rem .75rem;
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.5;
+        color: #495057;
+        background-color: #fff;
+        background-clip: padding-box;
+        border: 1px solid #ced4da;
+        border-radius: .25rem;
+        transition: border-color .15s ease-in-out, box-shadow .15s ease-in-out;
+    }
+
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+</style>
+{% endblock %}

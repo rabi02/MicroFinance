@@ -1,0 +1,45 @@
+{% extends 'base.html' %} {% block pageContent %}
+  <form method="POST">
+    {% csrf_token %}
+    <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="row">
+        <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+          <h5 class="text-left newpage-header" >Edit details</h5>
+        </div>
+      </div>
+    </div>
+    {% for field in form %}
+      <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+        <div class="row">
+          <div>
+            <label for="id_{{ field.name }}" class="">{{ field.label }}</label>
+            <div>
+              {% if field.name == 'mail_type' %}
+                <input type="text" name="{{ field.name }}" id="id_{{ field.name }}" class="form-control" value="{{ field.value }}">
+              {% elif field.name == 'trigger_point' %}
+                <input type="text" name="{{ field.name }}" id="id_{{ field.name }}" class="form-control" value="{{ field.value }}">
+              {% comment %} {% elif field.name == 'email_template' %}
+                <input type="text" name="{{ field.name }}" id="id_{{ field.name }}" class="form-control" value="{{ field.value }}" style="height:100px; width: 700px;">
+            {% endif %} {% endcomment %}
+            {% elif field.name == 'email_template' %}
+           <textarea name="{{ field.name }}" id="id_{{ field.name }}" class="form-control" style="height: 300px; width: 600px;">{{ field.value }}</textarea>
+            {% endif %}
+            </div>
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+    <br>
+    <div class="form-group row">
+      <div>
+        <button type="submit" class="btn btn-primary" style="margin-left: 60px;" onclick="return confirm('Are you sure you want to change this record?');">Save</button>
+      </div>
+    </div>
+  </form>
+  <style>
+    .newpage-header{
+      padding:5px;
+      font-weight:600;
+    }
+  </style>
+{% endblock pageContent %}

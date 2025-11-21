@@ -1,0 +1,153 @@
+{% extends 'base.html' %} 
+{% block pageContent %}
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+  <link rel="stylesheet" type="text/css" href="path/to/your/css/file.css">
+  <link rel="stylesheet" href="/path/to/fontawesome/css/all.min.css">
+</head>
+<script src="/path/to/fontawesome/js/all.min.js"></script>
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12" style="margin: 0; padding: 0;">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;">User manager</h4>
+    </div>
+  </div>
+</div>
+<div style="width:30px; height:30px; border:1px solid silver; position: absolute; right: 70px; margin-top: 10px;">
+<a href="{% url 'upload_file1' %}"><img src="https://www.fundrecs.com/hubfs/CSV.png" style="width:30px; height:30px;"></a>
+</div>
+<button id="add_button" onclick="window.location.href='Usermanager/form/'" style="width:30px; height:30px; border:1px solid black; background-color: black; position: absolute; right: 30px; margin-top: 10px;">
+  <span style="color:white; font-size:30px; position: relative; top:-8px; right: 0px;" class="plus-sign">+</span>
+</button>
+<br>
+<br>
+<table class="table table-striped table-hover table-bordered">
+  <thead class="table-dark">
+    <tr>
+      <th style="width: 14.66%;">Date & Time</th>
+      <th style="width: 12.66%;">Employee name</th>
+      <th style="width: 8.66%;">Email</th>
+      <th style="width: 12.66%;">Phone number</th>
+      <th style="width: 12.66%;">Department</th>
+      <th style="width: 12.66%;">Designation</th>
+      <th style="width: 10%;">Action</th>
+    </tr>
+  </thead>
+  <tbody id="mytable">
+    {% for usermanager in UserMan_list%}
+    <tr>
+      <td>{{usermanager.datesignup}}</td>
+      <td>{{usermanager.Employee_name}}</td>
+      <td>{{usermanager.Email}}</td>
+      <td>{{usermanager.Phone_number}}</td>
+      <td>{{usermanager.Department}}</td>
+      <td>{{usermanager.Designation}}</td>
+              {% if usermanager.Email %}
+              <form method="POST" action="{% url 'pauses' usermanager.Email %}">
+                {% csrf_token %}
+              <td>
+                <a alt="Edit" title="Edit" href="{% url 'edit' usermanager.id %}" style="font-size:20px" class="fa fa-edit" role="button" aria-pressed="true" ></a>&nbsp;&nbsp;
+                <a alt="Delete" title="Delete" href="{% url 'delete' usermanager.id%}" style="font-size:20px" class="fa fa-trash" role="button" aria-pressed="true" onclick="return confirm('Are you sure you want to delete this record?');"></a>&nbsp;&nbsp;
+                <button type="submit" style="border:none;" onclick="return confirm('Are you sure you want to pause this user?');" title="Pause">
+                {% if usermanager.is_active %}
+                <span class="fa fa-pause play-pause-btn" style="border:none;"></span>
+                {% else %}
+                <span class="fa fa-play play-pause-btn" style="border:none;"></span>
+                {% endif %}
+              </button>
+            </form>
+            {% endif %}       
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table> 
+          
+          <style>
+            input[type="file"] {
+              display: none;
+            }
+            
+            #file-label {
+              display: inline-block;
+              padding: 6px 4px;
+              font-size: 10px;
+              font-weight: bold;
+              color: #fff;
+              background-color: white;
+              border: 1px solid #2e6da4;
+              border-radius: 4px;
+              cursor: pointer;
+            }
+            
+            #file-label:hover {
+              background-color: #286090;
+              border-color: #204d74;
+            }
+            
+            #file-label img {
+              vertical-align: left;
+              margin-right: 4px;
+              
+            }
+          </style>
+<style>
+  .search-btn {
+  height: 29px;
+  width: 29px;
+  border-color:blue;
+  
+  }
+  
+  /* Darker background on mouse-over */
+  .btn:hover {
+    background-color: rgb(12, 66, 228);
+  }
+.newpage-header{
+  padding:5px;
+  font-weight:800;
+}
+.table td, .table th {
+  font-size: 14px;
+  padding: 8px 10px;
+  line-height: 1;
+}
+  </style> 
+
+  <style>
+    .play-pause-btn {
+      font-size: 15px;
+      color: #5ACCFF;
+      cursor: pointer;
+    }
+    
+    .play-pause-btn:hover {
+      color: #5ACCFF;
+    }
+    
+    .fa-play:before {
+      content: "\f04b"; /* Font Awesome icon for "play" */
+    }
+    
+    .fa-pause:before {
+      content: "\f04c"; /* Font Awesome icon for "pause" */
+    }
+    
+  </style>
+
+  <script>
+    var playPauseBtns = document.querySelectorAll('span.play-pause-btn');
+    playPauseBtns.forEach(function(playPauseBtn) {
+      playPauseBtn.addEventListener('click', function() {
+        if (playPauseBtn.classList.contains('fa-pause')) {
+          playPauseBtn.classList.remove('fa-pause');
+          playPauseBtn.classList.add('fa-play');
+        } else {
+          playPauseBtn.classList.remove('fa-play');
+          playPauseBtn.classList.add('fa-pause');
+        }
+      });
+    });
+  </script>
+
+{% endblock pageContent %}

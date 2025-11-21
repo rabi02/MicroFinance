@@ -1,0 +1,158 @@
+{% extends 'base.html' %} 
+{% block pageContent %}
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;" ><strong>Add new employee</strong></h4>
+      </div>
+  </div>
+</div>
+<form action="#" method="post">
+{% csrf_token %}
+{% load static %}
+    <div class="col-sm-12 col-md-12 col-sm-12 ">
+        <div class="row">
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                <label class="form-label">Employee name:</label>
+                <input type="text" class="form-control" id="Employee_name" name="Employee_name" required pattern="[a-zA-Z0-9\s]+" maxlength="50" oninput="validateName()"><br>
+                <span id="name-error"></span>    
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                <label class="form-label">Email:</label>
+                <input type="email" class="form-control" id="Email" name="Email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" oninput="validateEmail()">
+                <br>
+                <span id="email-error"></span>
+            </div>
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                <label class="form-label">Phone number:</label>
+                <input type="tel" class="form-control" id="Phone_number" name="Phone_number" required pattern="\+91\s[0-9]{10}" value="+91 " oninput="validatePhone()">
+                <br>
+                <br>
+                <span id="phone-error"></span>
+            </div>                           
+            <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                <label class="form-label" for="Department">Department:</label>
+                    <select class="form-control" name="Department" id="Department" required>
+                    <option value="">Select Department</option>
+                    <option value="Admin">Admin</option>
+                    <option value="staff">staff</option>
+                    <option value="credit">credit</option>
+                    </select><br>
+                </div>
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                    <label class="form-label" for="Designation">Designation:</label>
+                    <select class="form-control" name="Designation" id="Designation" required>
+                        <option value="">Select Designation</option>
+                        <option value="Admin Manager">Admin Manager</option>
+                        <option value="Applicant Manager">Applicant Manager</option>
+                        <option value="Credit Manager">Credit Manager</option>
+                    </select><br>
+                </div>
+            </div>
+        </div>
+        <div class="col-sm-12 col-md-12 col-sm-12 ">
+            <div class="text-center">
+                <button type="submit" class="submit-button" onclick="addUser()"><b>Submit</b></button><br>
+            </div>
+        </div>
+</form>
+
+<script>
+    function addUser() {
+        // Get the values from the form inputs
+        var employee_name = document.getElementById("Employee_name").value;
+        var email = document.getElementById("Email").value;
+        var phone_number = document.getElementById("Phone_number").value;
+        var department = document.getElementById("Department").value;
+        var designation = document.getElementById("Designation").value;
+        var date = new Date();
+        var dateString = date.toLocaleString();
+
+        // Get the table element from the usermanagement.html page
+        var userTable = window.opener.document.getElementById("userTable");
+
+        // Create a new row for the user
+        var newRow = userTable.insertRow(-1);
+
+        // Insert the user data into the new row
+        newRow.insertCell(0).innerHTML = dateString;
+        newRow.insertCell(1).innerHTML = employee_name;
+        newRow.insertCell(2).innerHTML = email;
+        newRow.insertCell(3).innerHTML = phone_number;
+        newRow.insertCell(4).innerHTML = department;
+        newRow.insertCell(5).innerHTML = designation;
+        
+        // Close the form window
+        window.close();
+    }
+
+    function validateName() {
+        var nameInput = document.getElementById("Employee_name");
+        var nameError = document.getElementById("name-error");
+        var nameRegex = /^[a-zA-Z0-9\s]+$/;
+    
+        if (!nameRegex.test(nameInput.value)) {
+            nameError.innerHTML = "Name must contain only letters, numbers, and spaces";
+            nameInput.setCustomValidity("Invalid name");
+        } else {
+            nameError.innerHTML = "";
+            nameInput.setCustomValidity("");
+        }
+    }
+
+    function validatePhone() {
+        var phoneInput = document.getElementById("Phone_number");
+        var phoneError = document.getElementById("phone-error");
+        var phoneRegex = /^\+91\s[0-9]{10}$/;
+    
+        if (!phoneRegex.test(phoneInput.value)) {
+            phoneError.innerHTML = "Phone number must be a 10-digit number";
+            phoneInput.setCustomValidity("Invalid phone number");
+        } else {
+            phoneError.innerHTML = "";
+            phoneInput.setCustomValidity("");
+        }
+    }    
+    
+    function validateEmail() {
+        var emailInput = document.getElementById("Email");
+        var emailError = document.getElementById("email-error");
+        var emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+    
+        if (!emailRegex.test(emailInput.value)) {
+            emailError.innerHTML = "Please enter a valid email address";
+            emailInput.setCustomValidity("Invalid email address");
+        } else {
+            emailError.innerHTML = "";
+            emailInput.setCustomValidity("");
+        }
+    }
+
+</script>
+
+<style>
+    .submit-button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: green;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+    #phone-error {
+        color: red;
+    }
+
+    #email-error {
+        color: red;
+        }
+
+    #name-error {
+        color: red;
+        }
+      
+</style>
+
+{% endblock pageContent %}

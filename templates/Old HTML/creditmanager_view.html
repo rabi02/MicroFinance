@@ -1,0 +1,202 @@
+{% extends 'base.html' %} {% block pageContent %}
+
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+    <meta charset="UTF-8">
+    <title>Index </title>
+    {% load static %}
+    <link rel="stylesheet" type="text/css" href="{% static 'css/bootstrap.min.css' %}"/>
+    <script type="text/javascript" src="{% static 'js/autosearch.js' %}"></script>
+</head>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <!-- Add icon library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <style>
+    .search-btn {
+      height: 30px;
+      width: 30px;
+      border-color:skyblue;      
+    }
+    .btn {
+      background-color: white;
+      border: skyblue;
+      color: black;
+      padding: 12px 16px;
+      font-size: 10px;
+      cursor: pointer;
+    }
+    / Darker background on mouse-over /
+    .btn:hover {
+      background-color: skyblue;
+    }
+    .newpage-header{
+      padding:5px;
+      font-weight:800;
+    }
+    </style>
+    </head>
+    <div class="col-sm-12 col-md-12">
+      <div class="row">
+        <div class="col-sm-12 col-md-12" style="margin: 0; padding: 0;">
+          <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;">Credit manager - View application</h4>
+        </div>
+      </div>
+    </div> 
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12 col-md-6 order-md-2 mx-auto">
+          <div class="row">
+            <div class="col-sm-10 col-md-10" style="padding-right: 5px !important;">
+              <input type="text" id="myinput" name="" placeholder="Search for a name" class="form-control">
+            </div>
+            <div class="col-sm-12 col-md-2 order-md-1" style="padding-left: 0 !important; padding-top: 1px;">
+              <button onclick="search();" class="link search-btn"><i class="fa fa-search"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>   
+    <br>  
+    <div style="text-align:right; " >
+      <select id="sortByApplicant">
+        <option value="">Sort by Status</option>
+        <option value="New">New</option>
+        <option value="Repeat">Repeat</option>
+      </select>
+        <button class="btn" style="background-color: silver; padding: 1px 4px; font-size: 14px; margin-bottom: 11px;" onclick="sortTableByApplicant()"><i class="fa fa-sort"></i> Sort</button>
+        <br>
+        <div>
+          <table id="mytable" class="table table-striped table-hover table-bordered">
+            <thead class="table-dark">
+            <tr>
+                {% comment %} <th class="text-center">Customer ID</th> {% endcomment %}
+                <th class="text-center">Date & Time</th>
+                <th class="text-center">Customer Name</th>
+                <th class="text-center">CIBIL Score</th>
+                <th class="text-center">Prediction</th>
+                <th class="text-center">Applicant</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+          {% for credit in Credit %}
+          <tr>
+            {% comment %} <td>{{ credit.customer_id }}</td> {% endcomment %}
+            <td>{{ credit.datesignup }}</td>
+            <td>{{ credit.customer_name }}</td>
+            <td>{{ credit.cibil_score }}</td>
+            <td>{{ credit.predictionai_mlscore }}</td>
+            {% if credit.isnew_applicant == 1 %}
+            <td>New</td>
+            {% else %}
+            <td>Repeat</td>
+            {% endif %}
+          <td>
+          <a alt="View" title="View" href="/credit/{{ credit.customer_id }}"><span style="font-size:20px" class="fa fa-folder"></span></a>&nbsp;&nbsp;
+          <a alt="Email Send" title="Email Send" href="/creditmanager_view_email/{{ credit.customer_id }}"><span style="font-size:20px" class="fa">&#xf0e0;</span></a>&nbsp;&nbsp;
+          </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+    </table>
+    {% if messages %}
+{% for message in messages %}
+  <script>
+    alert("{{ message }}");
+  </script>
+{% endfor %}
+{% endif %}
+    </div>
+</body>
+</html>
+
+<script>
+    function search() {
+      // Get the input field and value
+      var input = document.getElementById("myinput");
+      var filter = input.value.toUpperCase();
+    
+      // Get the table and rows
+      var table = document.getElementById("mytable");
+      var tr = table.getElementsByTagName("tr");
+    
+      // Loop through all rows and hide those that don't match the search query
+      for (var i = 0; i < tr.length; i++) {
+        var td = tr[i].getElementsByTagName("td")[2];
+        if (td) {
+          var txtValue = td.textContent || td.innerText;
+          if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            tr[i].style.display = "";
+          } else {
+            tr[i].style.display = "none";
+          }
+        }
+      }
+    }
+</script>
+
+<script>
+  function sortTableByApplicant() {
+    var selectBox = document.getElementById("sortByApplicant");
+    var selectedValue = selectBox.options[selectBox.selectedIndex].value;
+    var table = document.getElementById("mytable");
+    var rows = table.getElementsByTagName("tr");
+    
+    for (var i = 0; i < rows.length; i++) {
+      var status = rows[i].getElementsByTagName("td")[5];
+      if (status) {
+        var text = status.textContent || status.innerText;
+        if (text === selectedValue || selectedValue === "") {
+          rows[i].style.display = "";
+        } else {
+          rows[i].style.display = "none";
+        }
+      }       
+    }
+  }  
+</script>
+<style>
+  .table td, .table th {
+    font-size: 14px;
+    padding: 8px 10px;
+    line-height: 1;
+  }
+</style>
+<style>
+  .btn {
+  display: inline-block;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.42857143;
+  text-align: center;
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+  background-image: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+</style>
+
+<style>
+  .highlight-red th {
+    background-color: red;
+    color: white;
+    }
+</style>
+
+<style>
+  #mytable td {
+    text-align: left;
+  }
+</style>
+
+{% endblock pageContent %}

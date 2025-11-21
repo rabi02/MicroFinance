@@ -1,0 +1,188 @@
+{% extends 'partials/base.html' %}
+{% load static %}
+{% block contents %}
+
+
+<div class="container-fluid">
+    <div class="row">
+        <div class="col-12">
+            <div class="page-title-box d-sm-flex align-items-center justify-content-between">
+                <h4 class="mb-sm-0 font-size-18">Add new employee</h4>
+                <div class="page-title-right">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12">
+            <div class="card">
+                <div class="card-body">
+                    {% if messages %}
+                        <div class="alert alert-warning">
+                            {% for message in messages %}
+                                {{ message }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                
+                    <form action="#" method="post">
+                        {% csrf_token %}
+
+                        <div class="col-sm-12 col-md-12 col-sm-12 ">
+                            <div class="row">
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label">Employee name:</label>
+                                    <input type="text" class="form-control" id="Employee_name" name="Employee_name" required pattern="[a-zA-Z0-9\s]+" maxlength="50" oninput="validateName()"><br>
+                                    <span id="name-error"></span>    
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label">Email:</label>
+                                    <input type="email" class="form-control" id="Email" name="Email" required pattern="[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$" oninput="validateEmail()">
+                                    <span id="email-error"></span>
+                                </div>
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label">Phone number:</label>
+                                    <input type="tel" class="form-control" id="Phone_number" name="Phone_number" required pattern="[0-9]{10}" value="" readonly onfocus="this.removeAttribute('readonly');" oninput="validatePhone()">
+                                    <span id="phone-error"></span>
+                                </div>                                                                                                                                                                                      
+                                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                    <label class="form-label" for="Department">Department:</label>
+                                    <select class="form-control" name="Department" id="Department" required>
+                                        <option value="">Select Department</option>
+                                        {% for department_id, department in departments %}
+                                            <option value="{{ department_id }}">{{ department }}</option>
+                                        {% endfor %}
+                                    </select>
+                                    <br>
+                                </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4 col-xs-4">
+                                        <label class="form-label" for="Designation">Designation:</label>
+                                        <select class="form-control" name="Designation" id="Designation" required>
+                                            <option value="">Select Designation</option>
+                                            {% for designation_id, designation in designations %}
+                                                <option value="{{ designation_id }}">{{ designation }}</option>
+                                            {% endfor %}
+                                        </select><br>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-sm-12 col-md-12 col-sm-12 ">
+                                <div class="text-center">
+                                    <button type="submit" class="btn btn-primary custom-btn" onclick="addUser()"><b>Submit</b></button><br>
+                                </div>
+                            </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>        
+
+<script>
+    function addUser() {
+        // Get the values from the form inputs
+        var employee_name = document.getElementById("Employee_name").value;
+        var email = document.getElementById("Email").value;
+        var phone_number = document.getElementById("Phone_number").value;
+        var department = document.getElementById("Department").value;
+        var designation = document.getElementById("Designation").value;
+        var date = new Date();
+        var dateString = date.toLocaleString();
+
+        // Get the table element from the usermanagement.html page
+        var userTable = window.opener.document.getElementById("userTable");
+
+        // Create a new row for the user
+        var newRow = userTable.insertRow(-1);
+
+        // Insert the user data into the new row
+        newRow.insertCell(0).innerHTML = dateString;
+        newRow.insertCell(1).innerHTML = employee_name;
+        newRow.insertCell(2).innerHTML = email;
+        newRow.insertCell(3).innerHTML = phone_number;
+        newRow.insertCell(4).innerHTML = department;
+        newRow.insertCell(5).innerHTML = designation;
+        
+        // Close the form window
+        window.close();
+    }
+
+    function validateName() {
+        var nameInput = document.getElementById("Employee_name");
+        var nameError = document.getElementById("name-error");
+        var nameRegex = /^[a-zA-Z\s]+$/;
+    
+        if (!nameRegex.test(nameInput.value)) {
+            nameError.innerHTML = "Name must contain only letters and spaces";
+            nameInput.setCustomValidity("Invalid name");
+        } else {
+            nameError.innerHTML = "";
+            nameInput.setCustomValidity("");
+        }
+    }
+
+    function validatePhone() {
+        var phoneNumberInput = document.getElementById("Phone_number");
+        var phoneNumber = phoneNumberInput.value;
+        var phoneErrorSpan = document.getElementById("phone-error");
+        var phonePattern = /^[0-9]{10}$/;
+        
+        if (phoneNumber.length > 10 || !(/^\d+$/.test(phoneNumber))) {
+            phoneErrorSpan.textContent = "Phone number should be 10 digit number.";
+            phoneNumberInput.setCustomValidity("Invalid phone number");
+        } else {
+            phoneErrorSpan.textContent = "";
+            phoneNumberInput.setCustomValidity("");
+        }
+    }
+     
+    function validateEmail() {
+        var emailInput = document.getElementById("Email");
+        var emailError = document.getElementById("email-error");
+        var emailRegex = /^[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}$/;
+    
+        if (!emailRegex.test(emailInput.value)) {
+            emailError.innerHTML = "Please enter a valid email address";
+            emailInput.setCustomValidity("Invalid email address");
+        } else {
+            emailError.innerHTML = "";
+            emailInput.setCustomValidity("");
+        }
+    }
+
+</script>
+
+<style>
+    .submit-button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        background-color: blue;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+
+    #phone-error {
+        color: red;
+    }
+
+    #email-error {
+        color: red;
+        }
+
+    #name-error {
+        color: red;
+        }
+
+    .custom-btn {
+        height: 30px;
+        line-height: 30px; /* Center the text vertically */
+        padding: 0 10px; /* Adjust the left and right padding as needed */
+        font-size: 14px; /* Adjust the font size as needed */
+    }
+      
+</style>
+
+
+{% endblock %}

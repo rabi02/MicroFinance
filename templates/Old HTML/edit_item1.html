@@ -1,0 +1,82 @@
+{% extends 'base.html' %} {% block pageContent %} {% load widget_tweaks %}
+<div class="col-sm-12 col-md-12">
+  <div class="row">
+    <div class="col-sm-12 col-md-12" style="margin: 0; padding: 0;">
+      <h4 class="text-left newpage-header" style="margin: 0; margin-top: -78px; padding: 0;">Employee manager</h4>
+    </div>
+  </div>
+</div>
+  <form method="POST">
+    {% csrf_token %}
+    <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+      <div class="row">
+        <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+          <h5 class="text-left newpage-header" style="margin-left: -21px;">Edit employee record:</h5>
+          </div>
+            </div>
+            </div>
+            {% for field in form %}
+              {% if field.name == 'Employee_name' %}
+              <div class="form-group row">
+                <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label }}</label>
+                <div class="col-sm-3">
+                  {{ field|attr:"class:form-control"}}
+                </div>
+              </div>
+              {% elif field.name == 'Email' %}
+                <div class="form-group row">
+                  <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label }}</label>
+                  <div class="col-sm-3">
+                    {{ field|attr:"class:form-control" }}
+                  </div>
+                </div>
+              {% elif field.name == 'Phone_number' %}
+                <div class="form-group row">
+                  <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label }}</label>
+                  <div class="col-sm-3">
+                    {{ field|attr:"class:form-control" }}
+                  </div>
+                </div>
+                {% elif field.name == 'Emergency_contact' %}
+                <div class="form-group row">
+                  <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label }}</label>
+                  <div class="col-sm-3">
+                    {{ field|attr:"class:form-control" }}
+                  </div>
+                </div>
+                {% elif field.name == 'Department' %}
+                <div class="form-group row">
+                  <label for="{{ field.id_for_label }}" class="col-sm-2 col-form-label">{{ field.label }}</label>
+                  <div class="col-sm-3">
+                    {{ field|attr:"class:form-control" }}
+                  </div>
+                </div>
+                {% else %}
+                <div class="col-sm-12 col-md-12 col-sm-12 col-xs-12">
+                  <div class="row">
+                    <div>
+                      <label for="{{ field.id_for_label }}" class="">{{ field.label }}</label>
+                      <div>
+                        {{ field }}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              {% endif %}
+            {% endfor %}
+            <br>
+            <div class="form-group row">
+              <div>
+                <button type="submit" class="btn btn-primary" style="margin-left: 140px;" onclick="return confirm('Are you sure you want to change this record?');">Save</button>
+              </div>
+            </div>
+          </form>
+          <style>
+            .newpage-header{
+              padding:5px;
+              font-weight:600;
+            }
+          </style>
+        </div>
+
+{% endblock pageContent %}

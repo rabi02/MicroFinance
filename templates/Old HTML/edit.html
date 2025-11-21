@@ -1,0 +1,90 @@
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+<script>
+$(document).ready(function(){
+  // Add click event listener to Edit buttons
+  $("body").on("click", ".edit-row", function(){
+    // Get the row data
+    var row = $(this).closest("tr");
+    var date = row.find("td:nth-child(1)").text();
+    var name = row.find("td:nth-child(2)").text();
+    var email = row.find("td:nth-child(3)").text();
+    var dept = row.find("td:nth-child(4)").text();
+    var des = row.find("td:nth-child(5)").text();
+
+    // Populate the popup form with the row data
+    $("#edit-date").val(date);
+    $("#edit-name").val(name);
+    $("#edit-email").val(email);
+    $("#edit-dept").val(dept);
+    $("#edit-des").val(des);
+
+    // Display the popup window
+    $("#edit-modal").modal("show");
+  });
+
+  // Handle form submission
+  $("#edit-form").on("submit", function(e){
+    e.preventDefault();
+
+    // Get the updated data from the form
+    var date = $("#edit-date").val();
+    var name = $("#edit-name").val();
+    var email = $("#edit-email").val();
+    var dept = $("#edit-dept").val();
+    var des = $("#edit-des").val();
+
+    // Update the row data in the table
+    var row = $("tr.active");
+    row.find("td:nth-child(1)").text(date);
+    row.find("td:nth-child(2)").text(name);
+    row.find("td:nth-child(3)").text(email);
+    row.find("td:nth-child(4)").text(dept);
+    row.find("td:nth-child(5)").text(des);
+
+    // Hide the popup window
+    $("#edit-modal").modal("hide");
+
+    // TODO: Update the data in the database
+  });
+});
+</script>
+
+<!-- Edit popup modal -->
+<div class="modal fade" id="edit-modal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Edit Row</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="edit-form">
+          <div class="mb-3">
+            <label for="edit-date" class="form-label">Date & Time</label>
+            <input type="text" class="form-control" id="edit-date" required>
+          </div>
+          <div class="mb-3">
+            <label for="edit-name" class="form-label">Name</label>
+            <input type="text" class="form-control" id="edit-name" required>
+          </div>
+          <div class="mb-3">
+            <label for="edit-email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="edit-email" required>
+          </div>
+          <div class="mb-3">
+            <label for="edit-department" class="form-label">Department</label>
+            <input type="text" class="form-control" id="edit-department" required>
+            </div>
+            <div class="mb-3">
+            <label for="edit-designation" class="form-label">Designation</label>
+            <input type="text" class="form-control" id="edit-designation" required>
+            </div>
+            <div class="modal-footer">
+            <button type="submit" class="btn btn-primary">Save Changes</button>
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+            </div>
+        </form>
+        </div>
+    </div>
+  </div>
+</div>
